@@ -1,0 +1,4949 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Home | ACS — All Computer Skills</title>
+    <meta name="description" content="Learn practical Computer Skills, Microsoft Excel, Programming, and AI from ACS.">
+
+    <!-- Remix Icon CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    
+    <style>
+    /* ==========================================================================
+       Brand Color Variables & Sticky-Safe Overflow Rules
+       ========================================================================== */
+    :root {
+        --color-001d39: #001D39;
+        --color-0a4174: #0A4174;
+        --color-49769f: #49769F;
+        --color-4e8ea2: #4E8EA2;
+        --color-6ea2b3: #6EA2B3;
+        --color-7bbde8: #7BBDE8;
+        --color-bdd8e9: #BDD8E9;
+
+        --bg-page: #f0f5fa;
+        --surface: #ffffff;
+        --text-dark: #001D39;
+        --text-muted: #49769F;
+        --border-color: #cbdbe8;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    /* Note: overflow-x: clip keeps position: sticky working on .site-header */
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        color: var(--text-dark);
+    }
+
+    /* ==========================================================================
+       Top Accent Strip (Corporate Identity)
+       ========================================================================== */
+    .top-brand-strip {
+        background: var(--color-001d39);
+        color: var(--color-bdd8e9);
+        font-size: 0.76rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        border-bottom: 1px solid rgba(123, 189, 232, 0.15);
+    }
+
+    .top-strip-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0.38rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .top-strip-left {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+    }
+
+    .top-strip-left i {
+        color: var(--color-7bbde8);
+    }
+
+    .top-strip-right {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .top-strip-tag {
+        color: var(--color-7bbde8);
+        font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Sticky Main Header Layout & Branding
+       ========================================================================== */
+    .site-header {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border-color);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: box-shadow 0.25s ease, background-color 0.25s ease, height 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+        background: rgba(255, 255, 255, 0.99);
+        box-shadow: 0 8px 28px -6px rgba(0, 29, 57, 0.14);
+        border-bottom-color: var(--color-bdd8e9);
+    }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        padding: 0 1.25rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+        gap: 1rem;
+        transition: height 0.25s ease;
+    }
+
+    .site-header.is-scrolled .header-inner {
+        height: 68px;
+    }
+
+    /* Logo Image Sizing */
+    .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        line-height: 0;
+        flex-shrink: 0;
+    }
+
+    .brand-img {
+        height: 54px;
+        width: auto;
+        max-width: 210px;
+        object-fit: contain;
+        display: block;
+        transition: transform 0.2s ease, height 0.25s ease;
+    }
+
+    .site-header.is-scrolled .brand-img {
+        height: 48px;
+    }
+
+    .brand-img:hover {
+        transform: scale(1.02);
+    }
+
+    .brand-img-sm {
+        height: 44px;
+        width: auto;
+        max-width: 165px;
+        object-fit: contain;
+        display: block;
+    }
+
+    /* ==========================================================================
+       Desktop Navigation & Dropdown Menus
+       ========================================================================== */
+    .desktop-nav .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .desktop-nav .nav-menu > li {
+        position: relative;
+    }
+
+    .nav-link {
+        font-weight: 600;
+        font-size: 0.91rem;
+        color: var(--color-001d39);
+        text-decoration: none;
+        transition: color 0.2s ease;
+        position: relative;
+        padding: 10px 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-family: inherit;
+    }
+
+    .nav-link:hover,
+    .nav-link.active,
+    .nav-dropdown:hover > .nav-link {
+        color: var(--color-0a4174);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 0;
+        width: 0;
+        height: 2.5px;
+        background: linear-gradient(90deg, var(--color-0a4174), var(--color-4e8ea2));
+        border-radius: 2px;
+        transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after,
+    .nav-dropdown:hover > .nav-link::after {
+        width: 100%;
+    }
+
+    .nav-chevron {
+        font-size: 1rem;
+        color: var(--color-49769f);
+        transition: transform 0.22s ease, color 0.22s ease;
+    }
+
+    .nav-dropdown:hover .nav-chevron,
+    .nav-dropdown.open .nav-chevron {
+        transform: rotate(180deg);
+        color: var(--color-0a4174);
+    }
+
+    /* Dropdown Panel */
+    .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        min-width: 245px;
+        background: var(--surface);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 0.5rem;
+        list-style: none;
+        margin: 0;
+        box-shadow: 0 14px 34px -6px rgba(0, 29, 57, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+        z-index: 1100;
+    }
+
+    /* Invisible hover bridge so cursor doesn't lose hover between trigger and panel */
+    .dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 0;
+        right: 0;
+        height: 12px;
+    }
+
+    .nav-dropdown:hover > .dropdown-menu,
+    .nav-dropdown:focus-within > .dropdown-menu,
+    .nav-dropdown.open > .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.62rem 0.85rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--color-001d39);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.16s ease, color 0.16s ease, padding-left 0.16s ease;
+    }
+
+    .dropdown-item i {
+        font-size: 1.08rem;
+        color: var(--color-4e8ea2);
+        width: 20px;
+        text-align: center;
+        transition: color 0.16s ease;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.active {
+        background: var(--bg-page);
+        color: var(--color-0a4174);
+        padding-left: 1rem;
+    }
+
+    .dropdown-item:hover i,
+    .dropdown-item.active i {
+        color: var(--color-0a4174);
+    }
+
+    .dropdown-divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 0.35rem 0.5rem;
+    }
+
+    /* Center Login Pill Link */
+    .nav-link-center {
+        color: var(--color-0a4174) !important;
+        font-weight: 700;
+        background: var(--bg-page);
+        padding: 0.42rem 0.8rem !important;
+        border-radius: 7px;
+        border: 1px solid var(--color-bdd8e9);
+        transition: all 0.2s ease;
+    }
+
+    .nav-link-center i {
+        color: var(--color-4e8ea2);
+        font-size: 1.02rem;
+    }
+
+    .nav-link-center:hover,
+    .nav-link-center.active {
+        background: var(--color-bdd8e9);
+        color: var(--color-001d39) !important;
+        border-color: var(--color-7bbde8);
+    }
+
+    .nav-link-center::after {
+        display: none;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-shrink: 0;
+    }
+
+    .desktop-auth {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    /* Custom Brand Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.54rem 1.15rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1.5px solid transparent;
+        white-space: nowrap;
+    }
+
+    .btn-sm {
+        padding: 0.44rem 0.9rem;
+        font-size: 0.84rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--color-0a4174), var(--color-001d39));
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(0, 29, 57, 0.16);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, var(--color-4e8ea2), var(--color-0a4174));
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(10, 65, 116, 0.24);
+    }
+
+    .btn-secondary {
+        background-color: var(--bg-page);
+        color: var(--color-001d39);
+        border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--color-bdd8e9);
+        border-color: var(--color-6ea2b3);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border-color: var(--color-6ea2b3);
+        color: var(--color-0a4174);
+    }
+
+    .btn-outline:hover {
+        background: var(--bg-page);
+        border-color: var(--color-0a4174);
+        color: var(--color-001d39);
+    }
+
+    .btn-block {
+        display: flex;
+        width: 100%;
+    }
+
+    /* Mobile Hamburger Button */
+    .mobile-nav-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: var(--bg-page);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 0;
+        font-size: 1.4rem;
+        color: var(--color-001d39);
+        transition: all 0.15s ease;
+    }
+
+    .mobile-nav-toggle:hover {
+        background: var(--color-bdd8e9);
+        border-color: var(--color-6ea2b3);
+    }
+
+    /* Mobile Backdrop */
+    .mobile-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 29, 57, 0.55);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+        z-index: 1040;
+    }
+
+    .mobile-nav-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 320px;
+        max-width: 86vw;
+        height: 100vh;
+        height: 100dvh;
+        background: var(--surface);
+        z-index: 1050;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -8px 0 30px rgba(0, 29, 57, 0.2);
+    }
+
+    .mobile-nav-drawer.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .mobile-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1.25rem;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-page);
+        flex-shrink: 0;
+        height: 66px;
+    }
+
+    .mobile-drawer-close {
+        background: var(--surface);
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-001d39);
+        font-size: 1.35rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        transition: all 0.15s ease;
+    }
+
+    .mobile-drawer-close:hover {
+        background: var(--color-001d39);
+        color: #ffffff;
+        border-color: var(--color-001d39);
+    }
+
+    .mobile-drawer-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.65rem 0;
+        min-height: 0;
+    }
+
+    .mobile-nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.82rem 1.35rem;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--color-001d39);
+        text-decoration: none;
+        border-left: 3px solid transparent;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        width: 100%;
+        background: none;
+        border-top: none;
+        border-right: none;
+        border-bottom: none;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: left;
+    }
+
+    .mobile-item i:first-child {
+        font-size: 1.18rem;
+        color: var(--color-49769f);
+        transition: color 0.15s ease;
+    }
+
+    .mobile-item:hover,
+    .mobile-item.active {
+        background: var(--bg-page);
+        color: var(--color-0a4174);
+        border-left-color: var(--color-0a4174);
+    }
+
+    .mobile-item:hover i:first-child,
+    .mobile-item.active i:first-child {
+        color: var(--color-0a4174);
+    }
+
+    /* Mobile Accordion Submenus */
+    .mobile-accordion-trigger {
+        justify-content: space-between;
+    }
+
+    .mobile-accordion-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .mobile-accordion-arrow {
+        font-size: 1.1rem;
+        color: var(--color-49769f);
+        transition: transform 0.22s ease;
+    }
+
+    .mobile-accordion.open .mobile-accordion-arrow {
+        transform: rotate(180deg);
+        color: var(--color-0a4174);
+    }
+
+    .mobile-submenu {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 0.25rem 0 0.45rem;
+        background: #f7fafd;
+        border-top: 1px solid #e4eef6;
+        border-bottom: 1px solid #e4eef6;
+    }
+
+    .mobile-accordion.open .mobile-submenu {
+        display: block;
+    }
+
+    .mobile-subitem {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 1.35rem 0.65rem 2.75rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--color-49769f);
+        text-decoration: none;
+        transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .mobile-subitem i {
+        font-size: 1rem;
+        color: var(--color-4e8ea2);
+    }
+
+    .mobile-subitem:hover,
+    .mobile-subitem.active {
+        color: var(--color-0a4174);
+        background: var(--bg-page);
+    }
+
+    .mobile-item.center-link {
+        color: var(--color-0a4174);
+        font-weight: 700;
+        background: var(--bg-page);
+        margin: 0.55rem 1rem;
+        width: calc(100% - 2rem);
+        border-radius: 8px;
+        border: 1px solid var(--color-bdd8e9);
+        border-left: 3px solid var(--color-4e8ea2);
+        padding: 0.78rem 1rem;
+    }
+
+    .mobile-item.center-link i {
+        color: var(--color-4e8ea2);
+    }
+
+    .mobile-item.center-link:hover,
+    .mobile-item.center-link.active {
+        background: var(--color-bdd8e9);
+        color: var(--color-001d39);
+    }
+
+    .mobile-section-divider {
+        padding: 0.9rem 1.35rem 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-4e8ea2);
+        border-top: 1px solid var(--border-color);
+        margin-top: 0.45rem;
+    }
+
+    .mobile-drawer-footer {
+        flex-shrink: 0;
+        padding: 1.05rem 1.25rem;
+        padding-bottom: calc(1.05rem + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-page);
+    }
+
+    .mobile-auth-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+    }
+
+    .mobile-user-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+
+    .user-greeting {
+        font-size: 0.88rem;
+        color: var(--color-001d39);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 1120px) {
+        .desktop-nav .nav-menu {
+            gap: 0.9rem;
+        }
+        .nav-link {
+            font-size: 0.86rem;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .top-strip-right {
+            display: none;
+        }
+
+        .top-strip-inner {
+            justify-content: center;
+            font-size: 0.72rem;
+            padding: 0.32rem 0.75rem;
+        }
+
+        .header-inner {
+            height: 64px;
+            padding: 0 1rem;
+        }
+
+        .site-header.is-scrolled .header-inner {
+            height: 60px;
+        }
+
+        .desktop-nav,
+        .desktop-auth {
+            display: none !important;
+        }
+
+        .mobile-nav-toggle {
+            display: inline-flex;
+        }
+
+        .brand-img {
+            height: 44px;
+            max-width: 170px;
+        }
+
+        .site-header.is-scrolled .brand-img {
+            height: 40px;
+        }
+
+        .mobile-drawer-header {
+            height: 64px;
+        }
+    }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PM2PCHP7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+</head>
+<body>
+
+<!-- Corporate Top Strip -->
+<div class="top-brand-strip">
+    <div class="top-strip-inner">
+        <div class="top-strip-left">
+            <marquee behavior="scroll" direction="left" scrollamount="5">
+                <i class="ri-verified-badge-fill"></i>
+                <span><strong>ACS Education Private Limited</strong> • Learn Together • Practice Together • Grow Together</span>
+            </marquee>
+        </div>
+        <div class="top-strip-right">
+            <span class="top-strip-tag">MCA & UDYAM REGISTERED</span>
+            <span>Empowering Education. Developing Skills.</span>
+        </div>
+    </div>
+</div>
+
+<!-- Sticky Main Navigation Header -->
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <!-- Brand Logo -->
+        <a href="/index.php" class="brand-logo" aria-label="ACS — All Computer Skills">
+            <img src="/uploads/ACS_Logo.png" alt="ACS Logo" class="brand-img">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Main Navigation">
+            <ul class="nav-menu">
+                <li>
+                    <a href="/index.php" class="nav-link active">Home</a>
+                </li>
+
+                <li>
+                    <a href="/about.php" class="nav-link ">About Us</a>
+                </li>
+
+                <!-- Authorizations Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link " aria-haspopup="true" aria-expanded="false">
+                        Authorizations <i class="ri-arrow-down-s-line nav-chevron"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/authorizations/iso.php" class="dropdown-item ">
+                                <i class="ri-award-line"></i> ISO Certificate
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/authorizations/incorporation.php" class="dropdown-item ">
+                                <i class="ri-government-line"></i> Incorporation (MCA)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/authorizations/gst.php" class="dropdown-item ">
+                                <i class="ri-file-list-3-line"></i> GST Registration
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/authorizations/startup-india.php" class="dropdown-item ">
+                                <i class="ri-rocket-2-line"></i> Startup India
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/authorizations/msme.php" class="dropdown-item ">
+                                <i class="ri-building-4-line"></i> MSME (Udyam)
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Student Zone Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link " aria-haspopup="true" aria-expanded="false">
+                        Student Zone <i class="ri-arrow-down-s-line nav-chevron"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/acs/verify-registration.php" class="dropdown-item ">
+                                <i class="ri-user-follow-line"></i> Verify Registration
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/acs/verify-certificate.php" class="dropdown-item ">
+                                <i class="ri-verified-badge-line"></i> Verify Certificate
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/acs/verify-marksheet.php" class="dropdown-item ">
+                                <i class="ri-file-check-line"></i> Verify Marksheet
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/acs/center/center-verify.php" class="dropdown-item ">
+                                <i class="ri-home-office-line"></i> Verify Study Center
+                            </a>
+                        </li>
+                        <li class="dropdown-divider"></li>
+                        <li>
+                            <a href="/acs/stu-verify.php" class="dropdown-item ">
+                                <i class="ri-bar-chart-box-line"></i> Result
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- More (Academics & Resources) Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-link " aria-haspopup="true" aria-expanded="false">
+                        More <i class="ri-arrow-down-s-line nav-chevron"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/our-courses.php" class="dropdown-item ">
+                                <i class="ri-book-open-line"></i> All Courses
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/franchise.php" class="dropdown-item ">
+                                <i class="ri-store-2-line"></i> Apply for Center
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://imagecreator.ai.studio/" target="_blank" class="dropdown-item ">
+                                <i class="ri-gallery-line"></i> Gallery
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/downloads.php" class="dropdown-item ">
+                                <i class="ri-download-cloud-2-line"></i> Downloads & Syllabus
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="/contact.php" class="nav-link ">Contact Us</a>
+                </li>
+
+                <!-- Center Login Nav Link -->
+                <li>
+                    <a href="/acs/auth/center_login.php" class="nav-link nav-link-center " title="Franchise & Training Center Portal">
+                        <i class="ri-building-2-line"></i> Center Login
+                    </a>
+                </li>
+
+                            </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+            <!-- Desktop Auth Buttons -->
+            <div class="desktop-auth">
+                                    <a href="/login.php" class="btn btn-secondary btn-sm">
+                        <i class="ri-login-box-line"></i> Student Login
+                    </a>
+                    <a href="/register.php" class="btn btn-primary btn-sm">
+                        <i class="ri-user-add-line"></i> Join Free
+                    </a>
+                            </div>
+
+            <!-- Mobile Hamburger Toggle Button -->
+            <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation" aria-expanded="false">
+                <i class="ri-menu-3-line"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Overlay Backdrop -->
+<div class="mobile-nav-backdrop" id="mobileBackdrop"></div>
+
+<!-- Mobile Slide-Over Drawer -->
+<aside class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+        <img src="/uploads/ACS_Logo.png" alt="ACS Logo" class="brand-img-sm">
+        <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close Menu">
+            <i class="ri-close-line"></i>
+        </button>
+    </div>
+
+    <!-- Scrollable Nav List -->
+    <div class="mobile-drawer-body">
+        <ul class="mobile-nav-links">
+            <li>
+                <a href="/index.php" class="mobile-item active">
+                    <i class="ri-home-4-line"></i> Home
+                </a>
+            </li>
+            <li>
+                <a href="/about.php" class="mobile-item ">
+                    <i class="ri-information-line"></i> About Us
+                </a>
+            </li>
+
+            <!-- Mobile Accordion: Authorizations -->
+            <li class="mobile-accordion ">
+                <button type="button" class="mobile-item mobile-accordion-trigger ">
+                    <span class="mobile-accordion-label">
+                        <i class="ri-shield-check-line"></i> Authorizations
+                    </span>
+                    <i class="ri-arrow-down-s-line mobile-accordion-arrow"></i>
+                </button>
+                <ul class="mobile-submenu">
+                    <li>
+                        <a href="/authorizations/iso.php" class="mobile-subitem ">
+                            <i class="ri-award-line"></i> ISO Certificate
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/incorporation.php" class="mobile-subitem ">
+                            <i class="ri-government-line"></i> Incorporation (MCA)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/gst.php" class="mobile-subitem ">
+                            <i class="ri-file-list-3-line"></i> GST Registration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/startup-india.php" class="mobile-subitem ">
+                            <i class="ri-rocket-2-line"></i> Startup India
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/msme.php" class="mobile-subitem ">
+                            <i class="ri-building-4-line"></i> MSME (Udyam)
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Mobile Accordion: Student Zone -->
+            <li class="mobile-accordion ">
+                <button type="button" class="mobile-item mobile-accordion-trigger ">
+                    <span class="mobile-accordion-label">
+                        <i class="ri-graduation-cap-line"></i> Student Zone
+                    </span>
+                    <i class="ri-arrow-down-s-line mobile-accordion-arrow"></i>
+                </button>
+                <ul class="mobile-submenu">
+                    <li>
+                        <a href="/acs/verify-registration.php" class="mobile-subitem ">
+                            <i class="ri-user-follow-line"></i> Verify Registration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/verify-certificate.php" class="mobile-subitem ">
+                            <i class="ri-verified-badge-line"></i> Verify Certificate
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/verify-marksheet.php" class="mobile-subitem ">
+                            <i class="ri-file-check-line"></i> Verify Marksheet
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/center/center-verify.php" class="mobile-subitem ">
+                            <i class="ri-home-office-line"></i> Verify Study Center
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/stu-verify.php" class="mobile-subitem ">
+                            <i class="ri-bar-chart-box-line"></i> Result
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Mobile Accordion: More -->
+            <li class="mobile-accordion ">
+                <button type="button" class="mobile-item mobile-accordion-trigger ">
+                    <span class="mobile-accordion-label">
+                        <i class="ri-apps-2-line"></i> More
+                    </span>
+                    <i class="ri-arrow-down-s-line mobile-accordion-arrow"></i>
+                </button>
+                <ul class="mobile-submenu">
+                    <li>
+                        <a href="/our-courses.php" class="mobile-subitem ">
+                            <i class="ri-book-open-line"></i> All Courses
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/franchise.php" class="mobile-subitem ">
+                            <i class="ri-store-2-line"></i> Apply for Center
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://imagecreator.ai.studio/" target="_blank" class="mobile-subitem ">
+                            <i class="ri-gallery-line"></i> Gallery
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/downloads.php" class="mobile-subitem ">
+                            <i class="ri-download-cloud-2-line"></i> Downloads & Syllabus
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="/contact.php" class="mobile-item ">
+                    <i class="ri-mail-line"></i> Contact Us
+                </a>
+            </li>
+
+            <!-- Center Login for Mobile -->
+            <li>
+                <a href="/acs/auth/center_login.php" class="mobile-item center-link ">
+                    <i class="ri-building-2-line"></i> Center Login
+                </a>
+            </li>
+
+                    </ul>
+    </div>
+
+    <!-- Mobile Drawer Footer -->
+    <div class="mobile-drawer-footer">
+                    <div class="mobile-auth-grid">
+                <a href="/login.php" class="btn btn-secondary btn-block">
+                    <i class="ri-login-box-line"></i> Student Login
+                </a>
+                <a href="/register.php" class="btn btn-primary btn-block">
+                    <i class="ri-user-add-line"></i> Join Free
+                </a>
+            </div>
+            </div>
+</aside>
+
+<!-- Flash Alerts Container -->
+
+<!-- Sticky Scroll Effect, Desktop Dropdowns & Mobile Drawer Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+
+    const siteHeader = document.getElementById('siteHeader');
+    const navToggle  = document.getElementById('mobileNavToggle');
+    const navDrawer  = document.getElementById('mobileDrawer');
+    const backdrop   = document.getElementById('mobileBackdrop');
+    const closeBtn   = document.getElementById('mobileDrawerClose');
+
+    // Sticky Header Scroll Elevation & Compact Shrink
+    function handleHeaderScroll() {
+        if (!siteHeader) return;
+        if (window.scrollY > 24) {
+            siteHeader.classList.add('is-scrolled');
+        } else {
+            siteHeader.classList.remove('is-scrolled');
+        }
+    }
+
+    window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+    handleHeaderScroll();
+
+    // Desktop Dropdown Click Support (for touch-enabled laptops/tablets)
+    const desktopDropdowns = document.querySelectorAll('.nav-dropdown');
+    desktopDropdowns.forEach(function (dropdown) {
+        const trigger = dropdown.querySelector('.nav-link');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('open');
+            desktopDropdowns.forEach(d => d.classList.remove('open'));
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                trigger.setAttribute('aria-expanded', 'true');
+            } else {
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    document.addEventListener('click', function () {
+        desktopDropdowns.forEach(function (dropdown) {
+            dropdown.classList.remove('open');
+            const trigger = dropdown.querySelector('.nav-link');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Mobile Menu Controls
+    function openMobileMenu() {
+        if (!navDrawer || !backdrop) return;
+        navDrawer.classList.add('open');
+        backdrop.classList.add('open');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        if (!navDrawer || !backdrop) return;
+        navDrawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    if (navToggle) navToggle.addEventListener('click', openMobileMenu);
+    if (closeBtn)  closeBtn.addEventListener('click', closeMobileMenu);
+    if (backdrop)  backdrop.addEventListener('click', closeMobileMenu);
+
+    // Mobile Drawer Accordion Toggle
+    const accordionTriggers = document.querySelectorAll('.mobile-accordion-trigger');
+    accordionTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const parent = btn.closest('.mobile-accordion');
+            if (!parent) return;
+            parent.classList.toggle('open');
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (navDrawer && navDrawer.classList.contains('open')) {
+                closeMobileMenu();
+            }
+            desktopDropdowns.forEach(d => d.classList.remove('open'));
+        }
+    });
+});
+</script>
+<main class="main-content" style="padding-top: 0;">
+    <!-- 1. Dynamic Hero Section (admin/hero-update.php se manage hone wala) -->
+    
+<!-- Hero Slider Section Start -->
+<section class="acs-hero-slider" id="acsHeroSlider" aria-label="Hero Highlights">
+    <div class="acs-slider-track">
+                    <div class="acs-slide is-active" style="--slide-bg: url('/uploads/hero/hero_1795744138_fd8d022d.png');">
+                <div class="acs-slide-overlay"></div>
+                <div class="acs-slide-container">
+                    <div class="acs-slide-content">
+
+                                                    <div class="acs-slide-badge-wrapper">
+                                <span class="acs-slide-badge">
+                                    <span class="badge-dot"></span>
+                                    Best for All                                </span>
+                            </div>
+                        
+                        <h1 class="acs-slide-title">Our Best and Primium Course</h1>
+
+                                                    <p class="acs-slide-desc">This Course Contains from Basic to Advance Syllabus of Computer Including Computer Fundamentals, Operating System, Office Package, Tally, Graphics Designing, Artificial Intelligence, Digital Marketing, Automation etc</p>
+                        
+                        <div class="acs-slide-actions">
+                                                            <a href="/courses.php" class="acs-btn acs-btn-primary">
+                                    <span>Explore Courses</span>
+                                    <i class="ri-arrow-right-line"></i>
+                                </a>
+                            
+                            <a href="/about.php" class="acs-btn acs-btn-secondary">
+                                <i class="ri-information-line"></i>
+                                <span>About ACS</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+                    <div class="acs-slide " style="--slide-bg: url('/uploads/hero/hero_1795744203_0a51bd93.png');">
+                <div class="acs-slide-overlay"></div>
+                <div class="acs-slide-container">
+                    <div class="acs-slide-content">
+
+                                                    <div class="acs-slide-badge-wrapper">
+                                <span class="acs-slide-badge">
+                                    <span class="badge-dot"></span>
+                                    Learn Computer Basics                                </span>
+                            </div>
+                        
+                        <h1 class="acs-slide-title">Unlock your Digital Literacy with Computer Basic Course</h1>
+
+                                                    <p class="acs-slide-desc">Join this Computer Basic Course and starts your Journey in Computer&#039;s World.</p>
+                        
+                        <div class="acs-slide-actions">
+                                                            <a href="/courses.php" class="acs-btn acs-btn-primary">
+                                    <span>Explore Now</span>
+                                    <i class="ri-arrow-right-line"></i>
+                                </a>
+                            
+                            <a href="/about.php" class="acs-btn acs-btn-secondary">
+                                <i class="ri-information-line"></i>
+                                <span>About ACS</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+                    <div class="acs-slide " style="--slide-bg: url('/uploads/hero/hero_1795744245_4a0c0746.png');">
+                <div class="acs-slide-overlay"></div>
+                <div class="acs-slide-container">
+                    <div class="acs-slide-content">
+
+                                                    <div class="acs-slide-badge-wrapper">
+                                <span class="acs-slide-badge">
+                                    <span class="badge-dot"></span>
+                                    Newly Launched                                </span>
+                            </div>
+                        
+                        <h1 class="acs-slide-title">Master in Excel - Get Skilled Yourself</h1>
+
+                                                    <p class="acs-slide-desc">Join Our Free Excel Mastery Course and Build your Career.</p>
+                        
+                        <div class="acs-slide-actions">
+                                                            <a href="/courses.php" class="acs-btn acs-btn-primary">
+                                    <span>Explore Courses</span>
+                                    <i class="ri-arrow-right-line"></i>
+                                </a>
+                            
+                            <a href="/about.php" class="acs-btn acs-btn-secondary">
+                                <i class="ri-information-line"></i>
+                                <span>About ACS</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            </div>
+
+    <!-- Navigation Arrows -->
+    <button type="button" class="acs-slider-arrow acs-prev" id="acsHeroPrev" aria-label="Previous Slide">
+        <i class="ri-arrow-left-s-line"></i>
+    </button>
+    <button type="button" class="acs-slider-arrow acs-next" id="acsHeroNext" aria-label="Next Slide">
+        <i class="ri-arrow-right-s-line"></i>
+    </button>
+
+    <!-- Bottom Bar: Slide Counter & Dots Indicator -->
+    <div class="acs-slider-bottom-bar">
+        <div class="acs-slider-dots" id="acsHeroDots">
+                            <button type="button" class="acs-dot is-active" data-index="0" aria-label="Slide 1"></button>
+                            <button type="button" class="acs-dot " data-index="1" aria-label="Slide 2"></button>
+                            <button type="button" class="acs-dot " data-index="2" aria-label="Slide 3"></button>
+                    </div>
+    </div>
+</section>
+
+<!-- Scoped Styles -->
+<style>
+.acs-hero-slider, .acs-hero-slider * {
+    box-sizing: border-box;
+}
+
+.acs-hero-slider {
+    --hero-navy: #001D39;
+    --hero-blue: #0A4174;
+    --hero-teal: #4E8EA2;
+    --hero-sky: #7BBDE8;
+    --hero-ice: #BDD8E9;
+
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 510px;
+    background-color: var(--hero-navy);
+    overflow: hidden;
+    color: #ffffff;
+    user-select: none;
+    border-bottom: 4px solid var(--hero-teal);
+}
+
+.acs-slider-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.acs-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    background-image: var(--slide-bg);
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s;
+    z-index: 1;
+}
+
+.acs-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Crisp Left-to-Right Navy Tint Overlay for Clear Text Readability */
+.acs-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 29, 57, 0.96) 0%,
+        rgba(0, 29, 57, 0.88) 44%,
+        rgba(10, 65, 116, 0.45) 74%,
+        rgba(0, 29, 57, 0.18) 100%
+    );
+    z-index: 1;
+}
+
+/* Generous Left & Right Padding so Arrows Never Overlap Text */
+.acs-slide-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2.5rem 5rem;
+}
+
+.acs-slide-content {
+    max-width: 630px;
+    margin: 0;
+    text-align: left;
+}
+
+/* Smooth Entrance Animations */
+.acs-slide-badge-wrapper,
+.acs-slide-title,
+.acs-slide-desc,
+.acs-slide-actions {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.acs-slide.is-active .acs-slide-badge-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.08s;
+}
+
+.acs-slide.is-active .acs-slide-title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.16s;
+}
+
+.acs-slide.is-active .acs-slide-desc {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.24s;
+}
+
+.acs-slide.is-active .acs-slide-actions {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.32s;
+}
+
+/* Badge */
+.acs-slide-badge-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+}
+
+.acs-slide-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    background-color: rgba(10, 65, 116, 0.85);
+    border: 1px solid var(--hero-sky);
+    color: var(--hero-ice);
+}
+
+.acs-slide-badge .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--hero-sky);
+}
+
+/* Title & Description */
+.acs-slide-title {
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.acs-slide-desc {
+    font-size: clamp(0.96rem, 1.35vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--hero-ice);
+    margin: 0 0 1.75rem 0;
+    max-width: 580px;
+}
+
+/* Actions */
+.acs-slide-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.acs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.55rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.acs-btn-primary {
+    background-color: var(--hero-sky);
+    color: var(--hero-navy);
+    border: 1.5px solid var(--hero-sky);
+}
+
+.acs-btn-primary:hover {
+    background-color: var(--hero-ice);
+    border-color: var(--hero-ice);
+    transform: translateY(-2px);
+}
+
+.acs-btn-secondary {
+    background-color: rgba(0, 29, 57, 0.75);
+    color: #ffffff;
+    border: 1.5px solid var(--hero-sky);
+}
+
+.acs-btn-secondary:hover {
+    background-color: var(--hero-blue);
+    transform: translateY(-2px);
+}
+
+/* Slider Arrows (Positioned cleanly outside text zone) */
+.acs-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background-color: rgba(0, 29, 57, 0.8);
+    border: 1px solid rgba(123, 189, 232, 0.45);
+    color: #ffffff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.acs-slider-arrow:hover {
+    background-color: var(--hero-blue);
+    border-color: var(--hero-sky);
+}
+
+.acs-prev { left: 1.25rem; }
+.acs-next { right: 1.25rem; }
+
+/* Bottom Dots Container Aligned with Content Left Padding */
+.acs-slider-bottom-bar {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.acs-slider-dots {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    pointer-events: auto;
+}
+
+.acs-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background-color: rgba(189, 216, 233, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+    padding: 0;
+}
+
+.acs-dot.is-active {
+    width: 28px;
+    background-color: var(--hero-sky);
+}
+
+/* ==========================================================================
+   Tablet Optimization
+   ========================================================================== */
+@media (max-width: 991px) {
+    .acs-hero-slider {
+        height: 440px;
+    }
+
+    .acs-slide-container,
+    .acs-slider-dots {
+        padding-left: 4.25rem;
+        padding-right: 4.25rem;
+    }
+}
+
+/* ==========================================================================
+   Mobile Optimization: Balanced 360px Height with Clean Left/Right Padding
+   ========================================================================== */
+@media (max-width: 768px) {
+    .acs-hero-slider {
+        height: 360px !important;
+        min-height: 360px !important;
+        max-height: 360px !important;
+    }
+
+    .acs-slide {
+        background-position: center top;
+    }
+
+    /* Bottom-up dark navy scrim so upper photo stays bright and bottom text stays crisp */
+    .acs-slide-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(0, 29, 57, 0.98) 0%,
+            rgba(0, 29, 57, 0.88) 48%,
+            rgba(0, 29, 57, 0.35) 78%,
+            rgba(0, 29, 57, 0.12) 100%
+        );
+    }
+
+    .acs-slide-container {
+        padding: 1.25rem 1.35rem 2.65rem 1.35rem;
+        display: flex;
+        align-items: flex-end;
+        height: 100%;
+    }
+
+    .acs-slide-content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .acs-slide-badge-wrapper {
+        margin-bottom: 0.5rem;
+    }
+
+    .acs-slide-badge {
+        font-size: 0.7rem;
+        padding: 0.22rem 0.65rem;
+    }
+
+    .acs-slide-title {
+        font-size: 1.35rem;
+        line-height: 1.24;
+        margin-bottom: 0.45rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .acs-slide-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        margin-bottom: 0.95rem;
+    }
+
+    .acs-slide-actions {
+        display: flex;
+        gap: 0.6rem;
+        width: 100%;
+    }
+
+    .acs-btn {
+        flex: 1;
+        padding: 0.58rem 0.85rem;
+        font-size: 0.84rem;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    .acs-slider-arrow {
+        display: none; /* Mobile par touch swipe active hai */
+    }
+
+    .acs-slider-bottom-bar {
+        bottom: 0.8rem;
+    }
+
+    .acs-slider-dots {
+        padding: 0 1.35rem;
+        justify-content: center;
+        gap: 0.45rem;
+    }
+
+    .acs-dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .acs-dot.is-active {
+        width: 20px;
+    }
+}
+</style>
+
+<!-- Slider JavaScript with Mobile Touch Swipe -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
+    const slider = document.getElementById('acsHeroSlider');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('.acs-slide');
+    const dots = slider.querySelectorAll('.acs-dot');
+    const prevBtn = document.getElementById('acsHeroPrev');
+    const nextBtn = document.getElementById('acsHeroNext');
+
+    if (slides.length <= 1) {
+        if (prevBtn) prevBtn.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+        const dotsContainer = document.getElementById('acsHeroDots');
+        if (dotsContainer) dotsContainer.style.display = 'none';
+        return;
+    }
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let autoPlayTimer = null;
+    const intervalTime = 5500;
+
+    function goToSlide(index) {
+        slides[currentIndex].classList.remove('is-active');
+        if (dots[currentIndex]) dots[currentIndex].classList.remove('is-active');
+
+        currentIndex = (index + totalSlides) % totalSlides;
+
+        slides[currentIndex].classList.add('is-active');
+        if (dots[currentIndex]) dots[currentIndex].classList.add('is-active');
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayTimer = setInterval(nextSlide, intervalTime);
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayTimer) clearInterval(autoPlayTimer);
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startAutoPlay(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startAutoPlay(); });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const index = parseInt(dot.getAttribute('data-index'), 10);
+            goToSlide(index);
+            startAutoPlay();
+        });
+    });
+
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+
+    // Mobile Touch Swipe Handling
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoPlay();
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diffX = touchStartX - touchEndX;
+
+        if (Math.abs(diffX) > 40) {
+            if (diffX > 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+        startAutoPlay();
+    }, { passive: true });
+
+    startAutoPlay();
+});
+</script>
+<!-- Hero Slider Section End -->    
+   
+
+    <!-- 2. Course Categories Strip -->
+    <!-- Category Strip Section Start -->
+<section class="acs-category-strip-wrap" aria-label="Course Categories">
+    <div class="category-strip-outer">
+        <div class="category-strip-container">
+            
+            <!-- Left Label -->
+            <div class="category-strip-lead">
+                <span class="category-lead-badge">
+                    <i class="ri-fire-fill lead-badge-icon"></i>
+                    <span>Trending</span>
+                </span>
+            </div>
+
+            <!-- Chips Horizontal Track -->
+            <div class="category-strip-scroll" id="acsCategoryScroll">
+                                    <a href="/courses.php?category=computer-skills" class="category-chip">
+                        <span class="category-chip-text">Computer Skills</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                                    <a href="/courses.php?category=automation" class="category-chip">
+                        <span class="category-chip-text">Work Flows &amp; Automations</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                                    <a href="/courses.php?category=excel-productivity" class="category-chip">
+                        <span class="category-chip-text">Excel &amp; Office Productivity</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                                    <a href="/courses.php?category=programming" class="category-chip">
+                        <span class="category-chip-text">Programming</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                                    <a href="/courses.php?category=artificial-intelligence" class="category-chip">
+                        <span class="category-chip-text">Artificial Intelligence</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                                    <a href="/courses.php?category=data-science" class="category-chip">
+                        <span class="category-chip-text">Data Science</span>
+                        <i class="ri-arrow-right-s-line category-chip-arrow"></i>
+                    </a>
+                            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Scoped Styles -->
+<style>
+.acs-category-strip-wrap,
+.acs-category-strip-wrap * {
+    box-sizing: border-box;
+}
+
+.acs-category-strip-wrap {
+    width: 100%;
+    max-width: 100%;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    padding: 0.55rem 0;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.category-strip-outer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.category-strip-container {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    position: relative;
+    width: 100%;
+    min-width: 0; /* Flexbox me horizontal stretch rokta hai */
+}
+
+/* Trending Lead Badge */
+.category-strip-lead {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.category-lead-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.32rem 0.7rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.lead-badge-icon {
+    color: #f59e0b;
+    font-size: 0.9rem;
+    animation: flamePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes flamePulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Horizontal Scroll Container */
+.category-strip-scroll {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    padding: 0.2rem 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    min-width: 0;
+}
+
+.category-strip-scroll::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+/* Individual Category Chip */
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.34rem 0.8rem;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.category-chip-arrow {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Chip Hover States */
+.category-chip:hover {
+    color: #ffffff;
+    background: #1e40af;
+    border-color: #3b82f6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.category-chip:hover .category-chip-arrow {
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+    .acs-category-strip-wrap {
+        padding: 0.45rem 0;
+    }
+
+    .category-strip-outer {
+        padding: 0 0.85rem;
+    }
+
+    .category-strip-container {
+        gap: 0.65rem;
+    }
+
+    .category-lead-badge {
+        font-size: 0.7rem;
+        padding: 0.28rem 0.55rem;
+    }
+
+    .category-chip {
+        font-size: 0.78rem;
+        padding: 0.28rem 0.65rem;
+    }
+}
+</style>
+<!-- Category Strip Section End -->
+    
+    
+<section class="acs-accreditations-section" id="accreditations-section" aria-label="Accreditations and Registrations">
+    <div class="acs-acc-container">
+
+        <!-- Section Header -->
+        <div class="acs-acc-header">
+            <span class="acs-acc-eyebrow">
+                <i class="ri-shield-check-line"></i> RECOGNITION & COMPLIANCE
+            </span>
+            <h2 class="acs-acc-title">Registrations & Accreditations</h2>
+        </div>
+
+        <!-- Rounded Rectangle Logos Grid -->
+        <div class="acs-acc-grid">
+                                            <div class="acs-acc-tile" title="Ministry of Corporate Affairs">
+                    <div class="acs-acc-logo-box">
+                                                    <div class="acs-acc-fallback">
+                                <i class="ri-government-fill"></i>
+                                <span class="acc-fb-name">Ministry of Corporate Affairs</span>
+                                <span class="acc-fb-sub">Govt. of India Registered</span>
+                            </div>
+                                            </div>
+                </div>
+                                            <div class="acs-acc-tile" title="MSME • Udyam">
+                    <div class="acs-acc-logo-box">
+                                                    <div class="acs-acc-fallback">
+                                <i class="ri-award-fill"></i>
+                                <span class="acc-fb-name">MSME • Udyam</span>
+                                <span class="acc-fb-sub">Micro Enterprise India</span>
+                            </div>
+                                            </div>
+                </div>
+                                            <div class="acs-acc-tile" title="ISO 9001:2015">
+                    <div class="acs-acc-logo-box">
+                                                    <div class="acs-acc-fallback">
+                                <i class="ri-verified-badge-fill"></i>
+                                <span class="acc-fb-name">ISO 9001:2015</span>
+                                <span class="acc-fb-sub">Quality Management System</span>
+                            </div>
+                                            </div>
+                </div>
+                                            <div class="acs-acc-tile" title="Income Tax Dept.">
+                    <div class="acs-acc-logo-box">
+                                                    <div class="acs-acc-fallback">
+                                <i class="ri-file-shield-2-fill"></i>
+                                <span class="acc-fb-name">Income Tax Dept.</span>
+                                <span class="acc-fb-sub">PAN &amp; TAN Compliant</span>
+                            </div>
+                                            </div>
+                </div>
+                                            <div class="acs-acc-tile" title="Digital India Initiative">
+                    <div class="acs-acc-logo-box">
+                                                    <div class="acs-acc-fallback">
+                                <i class="ri-global-fill"></i>
+                                <span class="acc-fb-name">Digital India Initiative</span>
+                                <span class="acc-fb-sub">Digital Literacy Aligned</span>
+                            </div>
+                                            </div>
+                </div>
+                                            <div class="acs-acc-tile" title="ACS Skill Ecosystem">
+                    <div class="acs-acc-logo-box">
+                                                    <img src="/uploads/ACS_Logo.png"
+                                 alt="ACS Skill Ecosystem"
+                                 class="acs-acc-img"
+                                 loading="lazy">
+                                            </div>
+                </div>
+                    </div>
+
+    </div>
+</section>
+
+<!-- Scoped Styles (Flat Brand Palette, Rounded Rectangle Logo Tiles) -->
+<style>
+.acs-accreditations-section,
+.acs-accreditations-section * {
+    box-sizing: border-box;
+}
+
+.acs-accreditations-section {
+    --acc-navy: #001D39;
+    --acc-blue: #0A4174;
+    --acc-slate: #49769F;
+    --acc-teal: #4E8EA2;
+    --acc-sky: #7BBDE8;
+    --acc-ice: #BDD8E9;
+    --acc-bg: #f0f5fa;
+    --acc-border: #cbdbe8;
+
+    padding: 3.75rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--acc-bg);
+    border-top: 1px solid var(--acc-border);
+    border-bottom: 1px solid var(--acc-border);
+    overflow-x: clip;
+    color: #0f172a;
+}
+
+.acs-acc-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.acs-acc-header {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.acs-acc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acc-blue);
+    margin-bottom: 0.4rem;
+}
+
+.acs-acc-title {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    color: var(--acc-navy);
+    margin: 0;
+    letter-spacing: -0.015em;
+}
+
+/* 6-Column Desktop Grid for Rounded Rectangle Logo Tiles */
+.acs-acc-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+}
+
+/* Rounded Rectangle Logo Container */
+.acs-acc-tile {
+    background-color: #ffffff;
+    border: 1.5px solid var(--acc-border);
+    border-radius: 12px;
+    height: 112px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.acs-acc-tile:hover {
+    border-color: var(--acc-blue);
+    transform: translateY(-2px);
+}
+
+.acs-acc-logo-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.acs-acc-img {
+    max-width: 100%;
+    max-height: 74px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Clean Emblem Fallback (Jab tak PNG logo upload nahi hota) */
+.acs-acc-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
+.acs-acc-fallback i {
+    font-size: 1.75rem;
+    color: var(--acc-blue);
+    margin-bottom: 0.1rem;
+}
+
+.acc-fb-name {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--acc-navy);
+    line-height: 1.2;
+}
+
+.acc-fb-sub {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+/* Tablet: 3 Columns x 2 Rows */
+@media (max-width: 992px) {
+    .acs-acc-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile: 2 Columns x 3 Rows */
+@media (max-width: 560px) {
+    .acs-accreditations-section {
+        padding: 2.75rem 0;
+    }
+
+    .acs-acc-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+    }
+
+    .acs-acc-tile {
+        height: 98px;
+        padding: 0.85rem;
+    }
+
+    .acs-acc-img {
+        max-height: 62px;
+    }
+}
+</style>
+    
+    
+<section class="acs-tutorials-section" id="portal-tutorials-section">
+    <div class="acs-tutorials-container">
+
+        <!-- Section Header + Carousel Controls -->
+        <div class="acs-tut-header ">
+            <div class="acs-tut-heading-wrap">
+                <span class="acs-tut-eyebrow">
+                    <i class="ri-play-circle-line"></i> STEP-BY-STEP VIDEO GUIDES
+                </span>
+                <h2 class="acs-tut-title">Portal Access Tutorials</h2>
+                <p class="acs-tut-subtitle">
+                    Watch quick walkthroughs on how to log in, manage student records, access courses, and use the ACS portal effortlessly.
+                </p>
+            </div>
+
+                            <div class="acs-tut-nav-controls" aria-label="Carousel Navigation">
+                    <a href="/tutorials.php" class="acs-tut-all-btn">
+                        <span>View All (11)</span>
+                        <i class="ri-arrow-right-up-line"></i>
+                    </a>
+                    <button type="button" class="acs-tut-nav-btn" id="tutPrevBtn" aria-label="Previous Video">
+                        <i class="ri-arrow-left-s-line"></i>
+                    </button>
+                    <button type="button" class="acs-tut-nav-btn" id="tutNextBtn" aria-label="Next Video">
+                        <i class="ri-arrow-right-s-line"></i>
+                    </button>
+                </div>
+                    </div>
+
+        <!-- Video Track -->
+        <div class="acs-tut-track carousel-video-mode" id="acsTutTrack">
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/rr6GnVkvrSs?rel=0"
+                            title="Part 1 - Introduction"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #1</span>
+                            <h3 class="acs-tut-video-title">Part 1 - Introduction</h3>
+                        </div>
+                        <a href="https://youtu.be/rr6GnVkvrSs" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/ZeEpf0q3l_E?rel=0"
+                            title="Part 2 - How to Login?"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #2</span>
+                            <h3 class="acs-tut-video-title">Part 2 - How to Login?</h3>
+                        </div>
+                        <a href="https://youtu.be/ZeEpf0q3l_E" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/kpCgAE81F0w?rel=0"
+                            title="Part 3 - How to Manage Students?"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #3</span>
+                            <h3 class="acs-tut-video-title">Part 3 - How to Manage Students?</h3>
+                        </div>
+                        <a href="https://youtu.be/kpCgAE81F0w" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/_d06mgFglS8?rel=0"
+                            title="Part 4 - How to Manage Attendance?"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #4</span>
+                            <h3 class="acs-tut-video-title">Part 4 - How to Manage Attendance?</h3>
+                        </div>
+                        <a href="https://youtu.be/_d06mgFglS8" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/4oRpN_ZAyIo?rel=0"
+                            title="Part 5 - Manage Income &amp; Expenses"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #5</span>
+                            <h3 class="acs-tut-video-title">Part 5 - Manage Income &amp; Expenses</h3>
+                        </div>
+                        <a href="https://youtu.be/4oRpN_ZAyIo" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/4MNBakCW1jw?rel=0"
+                            title="Part 6 - Manage Study Materials"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #6</span>
+                            <h3 class="acs-tut-video-title">Part 6 - Manage Study Materials</h3>
+                        </div>
+                        <a href="https://youtu.be/4MNBakCW1jw" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/5UlKTshfmn4?rel=0"
+                            title="Part 7 - Uses of Academics Menu"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #7</span>
+                            <h3 class="acs-tut-video-title">Part 7 - Uses of Academics Menu</h3>
+                        </div>
+                        <a href="https://youtu.be/5UlKTshfmn4" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/9l0NafnO9hk?rel=0"
+                            title="Part 8 - Uses of LMS Menu"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #8</span>
+                            <h3 class="acs-tut-video-title">Part 8 - Uses of LMS Menu</h3>
+                        </div>
+                        <a href="https://youtu.be/9l0NafnO9hk" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/EMnrUf5lCiM?rel=0"
+                            title="Part 9 - Books and Settings"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #9</span>
+                            <h3 class="acs-tut-video-title">Part 9 - Books and Settings</h3>
+                        </div>
+                        <a href="https://youtu.be/EMnrUf5lCiM" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/f_1cFfhfcK8?rel=0"
+                            title="Part 10 - Teacher&#039;s Panel"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #10</span>
+                            <h3 class="acs-tut-video-title">Part 10 - Teacher&#039;s Panel</h3>
+                        </div>
+                        <a href="https://youtu.be/f_1cFfhfcK8" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                            <article class="acs-tut-card">
+                    <div class="acs-tut-frame-wrap">
+                        <iframe
+                            src="https://www.youtube.com/embed/PAaUU3i8mUI?rel=0"
+                            title="Part 11 - Student&#039;s Panel"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="acs-tut-card-footer">
+                        <div class="acs-tut-card-meta">
+                            <span class="acs-tut-badge">Tutorial #11</span>
+                            <h3 class="acs-tut-video-title">Part 11 - Student&#039;s Panel</h3>
+                        </div>
+                        <a href="https://youtu.be/PAaUU3i8mUI" target="_blank" rel="noopener" class="acs-tut-yt-link" title="Watch on YouTube">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </article>
+                    </div>
+
+    </div>
+</section>
+
+<style>
+.acs-tutorials-section,
+.acs-tutorials-section * {
+    box-sizing: border-box;
+}
+
+.acs-tutorials-section {
+    --tut-navy: #001D39;
+    --tut-blue: #0A4174;
+    --tut-slate: #49769F;
+    --tut-teal: #4E8EA2;
+    --tut-sky: #7BBDE8;
+    --tut-ice: #BDD8E9;
+    --tut-bg: #f0f5fa;
+    --tut-border: #cbdbe8;
+
+    padding: 4.5rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--tut-bg);
+    border-top: 1px solid var(--tut-border);
+    border-bottom: 1px solid var(--tut-border);
+    overflow-x: clip;
+    color: #0f172a;
+}
+
+.acs-tutorials-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.acs-tut-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.acs-tut-header.is-single-header {
+    justify-content: center;
+    text-align: center;
+}
+
+.acs-tut-heading-wrap {
+    max-width: 700px;
+}
+
+.acs-tut-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--tut-blue);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.acs-tut-title {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--tut-navy);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.25;
+}
+
+.acs-tut-subtitle {
+    color: #1e293b;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.acs-tut-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.acs-tut-all-btn {
+    height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    background-color: var(--tut-navy);
+    border: 1.5px solid var(--tut-navy);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+}
+
+.acs-tut-all-btn:hover {
+    background-color: var(--tut-blue);
+    border-color: var(--tut-blue);
+}
+
+.acs-tut-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--tut-border);
+    color: var(--tut-navy);
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.acs-tut-nav-btn:hover {
+    background-color: var(--tut-navy);
+    border-color: var(--tut-navy);
+    color: #ffffff;
+}
+
+.acs-tut-track.single-video-mode {
+    max-width: 980px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.acs-tut-track.carousel-video-mode {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.25rem;
+}
+
+.acs-tut-track.carousel-video-mode::-webkit-scrollbar {
+    display: none;
+}
+
+.acs-tut-track.carousel-video-mode .acs-tut-card {
+    flex: 0 0 calc(50% - 0.75rem);
+    scroll-snap-align: start;
+}
+
+.acs-tut-card {
+    background-color: #ffffff;
+    border: 1.5px solid var(--tut-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -8px rgba(0, 29, 57, 0.1);
+    transition: border-color 0.2s ease;
+}
+
+.acs-tut-card:hover {
+    border-color: var(--tut-blue);
+}
+
+.acs-tut-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background-color: #001D39;
+}
+
+.acs-tut-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.acs-tut-card-footer {
+    padding: 1.05rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: #ffffff;
+    border-top: 1px solid var(--tut-border);
+}
+
+.acs-tut-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.acs-tut-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tut-blue);
+    background-color: var(--tut-bg);
+    border: 1px solid var(--tut-border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.acs-tut-video-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--tut-navy);
+    margin: 0;
+    line-height: 1.35;
+}
+
+.acs-tut-yt-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.acs-tut-yt-link:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .acs-tut-track.carousel-video-mode .acs-tut-card {
+        flex: 0 0 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .acs-tutorials-section {
+        padding: 3.25rem 0;
+    }
+
+    .acs-tut-header.is-single-header {
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .acs-tut-card-footer {
+        padding: 0.9rem 1.05rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const section = document.getElementById('portal-tutorials-section');
+    const track   = document.getElementById('acsTutTrack');
+    const prevBtn = document.getElementById('tutPrevBtn');
+    const nextBtn = document.getElementById('tutNextBtn');
+
+    if (!track || !prevBtn || !nextBtn) return;
+
+    let autoScrollTimer = null;
+    let isPaused = false;
+
+    function getScrollAmount() {
+        const firstCard = track.querySelector('.acs-tut-card');
+        if (!firstCard) return 400;
+        const gap = parseFloat(window.getComputedStyle(track).gap) || 24;
+        return firstCard.offsetWidth + gap;
+    }
+
+    function slideNext() {
+        const maxScrollLeft = track.scrollWidth - track.clientWidth;
+        if (track.scrollLeft >= maxScrollLeft - 8) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+            track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        }
+    }
+
+    function slidePrev() {
+        if (track.scrollLeft <= 8) {
+            track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+        } else {
+            track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        }
+    }
+
+    function startAutoScroll() {
+        stopAutoScroll();
+        autoScrollTimer = setInterval(function () {
+            if (!isPaused) {
+                slideNext();
+            }
+        }, 3000);
+    }
+
+    function stopAutoScroll() {
+        if (autoScrollTimer) {
+            clearInterval(autoScrollTimer);
+            autoScrollTimer = null;
+        }
+    }
+
+    prevBtn.addEventListener('click', function () {
+        slidePrev();
+        startAutoScroll();
+    });
+
+    nextBtn.addEventListener('click', function () {
+        slideNext();
+        startAutoScroll();
+    });
+
+    // Pause on hover, touch, or iframe focus (video playing)
+    if (section) {
+        section.addEventListener('mouseenter', () => { isPaused = true; });
+        section.addEventListener('mouseleave', () => { isPaused = false; });
+        section.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+        section.addEventListener('touchend', () => {
+            setTimeout(() => { isPaused = false; }, 4000);
+        }, { passive: true });
+    }
+
+    window.addEventListener('blur', function () {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+            isPaused = true;
+        }
+    });
+
+    startAutoScroll();
+});
+</script>
+    
+<section class="acs-categories-section" id="course-categories-section">
+    <div class="acs-categories-container">
+        <!-- Section Header -->
+        <div class="acs-cat-header">
+            <span class="acs-cat-eyebrow">
+                <i class="ri-compass-3-line"></i> BROWSE BY DOMAIN
+            </span>
+            <h2 class="acs-cat-title">Explore Top Learning Paths</h2>
+            <p class="acs-cat-subtitle">
+                Choose from industry-aligned computer education categories and build practical, job-ready technical competence.
+            </p>
+        </div>
+
+        <!-- Strictly 8 Categories Grid (4x2 on Desktop) -->
+        <div class="acs-cat-grid">
+                                            <a href="/courses.php?category=computer-skills" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-computer-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">1 Course</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Computer Skills</h3>
+                        <p class="acs-cat-desc">
+                            Essential digital literacy, OS mastery, productivity software, and computer hardware fundamentals.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                                            <a href="/courses.php?category=automation" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-robot-2-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">1 Course</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Work Flows &amp; Automations</h3>
+                        <p class="acs-cat-desc">
+                            Structured practical training modules with hands-on lab exercises and certification.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                                            <a href="/courses.php?category=excel-productivity" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-file-excel-2-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">1 Course</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Excel &amp; Office Productivity</h3>
+                        <p class="acs-cat-desc">
+                            From basic spreadsheets to advanced business analytics, automated reports, and formulas.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                                            <a href="/courses.php?category=programming" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-terminal-box-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">1 Course</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Programming</h3>
+                        <p class="acs-cat-desc">
+                            Step-by-step programming courses in Python, Web Development, and computational thinking.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                                            <a href="/courses.php?category=artificial-intelligence" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-robot-2-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">0 Courses</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Artificial Intelligence</h3>
+                        <p class="acs-cat-desc">
+                            Master practical AI tools, prompt engineering, generative workflows, and modern automation.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                                            <a href="/courses.php?category=data-science" class="acs-cat-card">
+                    <div class="acs-cat-top">
+                        <div class="acs-cat-icon">
+                            <i class="ri-database-2-line"></i>
+                        </div>
+                        <span class="acs-cat-badge">0 Courses</span>
+                    </div>
+
+                    <div class="acs-cat-body">
+                        <h3 class="acs-cat-name">Data Science</h3>
+                        <p class="acs-cat-desc">
+                            Data visualization, statistics, cleaning, and business intelligence techniques.                        </p>
+                    </div>
+
+                    <div class="acs-cat-footer">
+                        <span class="acs-cat-action">Explore Courses</span>
+                        <i class="ri-arrow-right-line acs-cat-arrow"></i>
+                    </div>
+                </a>
+                    </div>
+    </div>
+</section>
+
+<!-- Scoped Styles (Aligned with Brand Palette) -->
+<style>
+.acs-categories-section,
+.acs-categories-section * {
+    box-sizing: border-box;
+}
+
+.acs-categories-section {
+    --cat-navy: #001D39;
+    --cat-blue: #0A4174;
+    --cat-slate: #49769F;
+    --cat-teal: #4E8EA2;
+    --cat-sky: #7BBDE8;
+    --cat-ice: #BDD8E9;
+    --cat-bg: #f0f5fa;
+    --cat-border: #cbdbe8;
+
+    padding: 4.5rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid var(--cat-border);
+    border-bottom: 1px solid var(--cat-border);
+    overflow-x: clip;
+    color: #0f172a;
+}
+
+.acs-categories-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.acs-cat-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+}
+
+.acs-cat-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cat-blue);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.acs-cat-eyebrow i {
+    font-size: 0.95rem;
+}
+
+.acs-cat-title {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--cat-navy);
+    margin: 0 0 0.55rem 0;
+    line-height: 1.25;
+}
+
+.acs-cat-subtitle {
+    color: #1e293b;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Exact 4 Columns x 2 Rows on Desktop for 8 Categories */
+.acs-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Clean Flat Corporate Tile */
+.acs-cat-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1.5px solid var(--cat-border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.acs-cat-card:hover {
+    background-color: var(--cat-bg);
+    transform: translateY(-3px);
+    border-color: var(--cat-blue);
+}
+
+/* Card Top */
+.acs-cat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+}
+
+.acs-cat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background-color: var(--cat-bg);
+    border: 1.5px solid var(--cat-blue);
+    color: var(--cat-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.acs-cat-card:hover .acs-cat-icon {
+    background-color: var(--cat-navy);
+    border-color: var(--cat-navy);
+    color: #ffffff;
+}
+
+.acs-cat-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--cat-navy);
+    background-color: var(--cat-bg);
+    border: 1px solid var(--cat-border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+}
+
+/* Card Body */
+.acs-cat-body {
+    flex-grow: 1;
+    margin-bottom: 1.15rem;
+}
+
+.acs-cat-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--cat-navy);
+    margin: 0 0 0.45rem 0;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.acs-cat-card:hover .acs-cat-name {
+    color: var(--cat-blue);
+}
+
+.acs-cat-desc {
+    font-size: 0.87rem;
+    color: #1e293b;
+    line-height: 1.55;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Card Footer */
+.acs-cat-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cat-blue);
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--cat-border);
+}
+
+.acs-cat-arrow {
+    font-size: 1.05rem;
+    transition: transform 0.2s ease;
+}
+
+.acs-cat-card:hover .acs-cat-arrow {
+    transform: translateX(4px);
+    color: var(--cat-navy);
+}
+
+/* Tablet: 2 Columns x 4 Rows */
+@media (max-width: 1024px) {
+    .acs-cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: 1 Column */
+@media (max-width: 600px) {
+    .acs-categories-section {
+        padding: 3.25rem 0;
+    }
+
+    .acs-cat-header {
+        text-align: left;
+        margin-bottom: 2rem;
+    }
+
+    .acs-cat-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+</style>    
+    <!-- 3. Featured Courses Grid -->
+    
+<section class="acs-featured-section" id="featured-courses-section">
+    <div class="acs-featured-container">
+        <!-- Section Header -->
+        <div class="acs-section-header">
+            <div class="acs-header-text">
+                <span class="acs-section-eyebrow">
+                    <i class="ri-fire-fill"></i> POPULAR SKILL PROGRAMS
+                </span>
+                <h2 class="acs-section-title">Explore Featured Courses</h2>
+                <p class="acs-section-subtitle">Practical, industry-aligned modules engineered to turn theory into job-ready competence.</p>
+            </div>
+            <a href="/courses.php" class="acs-header-link" id="acsHeaderDirLink">
+                <span>View Full Course Directory</span>
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+
+        <!-- 2-Column Layout: Left Category Filter + Right Course Grid -->
+        <div class="acs-featured-layout">
+
+            <!-- LEFT: Category Filter Sidebar -->
+            <aside class="acs-filter-sidebar">
+                <div class="acs-filter-panel">
+                    <div class="acs-filter-heading">
+                        <i class="ri-folder-open-line"></i>
+                        <span>Course Categories</span>
+                    </div>
+                    <nav class="acs-filter-nav" id="acsCategoryNav" aria-label="Course Category Filters">
+                        <!-- All Option -->
+                        <a href="?filter_cat=all#featured-courses-section"
+                           data-filter="all"
+                           class="acs-filter-item is-active">
+                            <span class="filter-item-name">All Categories</span>
+                            <span class="filter-item-badge">3</span>
+                        </a>
+
+                        <!-- Database Categories -->
+                                                    <a href="?filter_cat=computer-skills#featured-courses-section"
+                               data-filter="computer-skills"
+                               class="acs-filter-item ">
+                                <span class="filter-item-name">Computer Skills</span>
+                                <span class="filter-item-badge">1</span>
+                            </a>
+                                                    <a href="?filter_cat=automation#featured-courses-section"
+                               data-filter="automation"
+                               class="acs-filter-item ">
+                                <span class="filter-item-name">Work Flows &amp; Automations</span>
+                                <span class="filter-item-badge">1</span>
+                            </a>
+                                                    <a href="?filter_cat=excel-productivity#featured-courses-section"
+                               data-filter="excel-productivity"
+                               class="acs-filter-item ">
+                                <span class="filter-item-name">Excel &amp; Office Productivity</span>
+                                <span class="filter-item-badge">1</span>
+                            </a>
+                                            </nav>
+                </div>
+            </aside>
+
+            <!-- RIGHT: Courses Content Area -->
+            <div class="acs-courses-main" id="acsCoursesContainer">
+                                    <div class="course-grid">
+                                                    <article class="course-card">
+                                <!-- 16:9 Thumbnail Area -->
+                                <a href="/course.php?slug=n8n-automation-mastery-beginner-to-advanced-course" class="course-thumbnail-wrapper" aria-label="n8n Automation Mastery — Beginner to Advanced Course">
+                                    <span class="course-type-badge badge-free">
+                                        FREE                                    </span>
+
+                                    
+                                                                            <img src="/uploads/course-thumbnails/5ba514b5c8cc12337d78488e6c91fe2c.jpeg" 
+                                             alt="n8n Automation Mastery — Beginner to Advanced Course" 
+                                             class="course-thumbnail" 
+                                             loading="lazy">
+                                                                    </a>
+
+                                <!-- Card Body -->
+                                <div class="course-card-content">
+                                    <span class="course-category">
+                                        <i class="ri-price-tag-3-line"></i> Work Flows &amp; Automations                                    </span>
+
+                                    <h3 class="course-card-title">
+                                        <a href="/course.php?slug=n8n-automation-mastery-beginner-to-advanced-course">
+                                            n8n Automation Mastery — Beginner to Advanced Course                                        </a>
+                                    </h3>
+
+                                                                            <p class="course-card-desc">यह syllabus इस तरह तैयार किया गया है कि कोई भी beginner, जिसे Programming या Coding की जानकारी नहीं है, वह n8n सीखकर अपने Business, Freelancing, Office Work और AI Automation के लिए real-world workflows बना सके।</p>
+                                    
+                                    <!-- Footer / Price & Action -->
+                                    <div class="course-card-footer">
+                                        <div class="course-price-wrap">
+                                                                                            <span class="price-current price-free">FREE</span>
+                                                                                    </div>
+
+                                        <a href="/course.php?slug=n8n-automation-mastery-beginner-to-advanced-course" class="acs-card-action-btn">
+                                            <span>Enroll Free</span>
+                                            <i class="ri-arrow-right-s-line"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                                                    <article class="course-card">
+                                <!-- 16:9 Thumbnail Area -->
+                                <a href="/course.php?slug=excel-masterclass" class="course-thumbnail-wrapper" aria-label="Microsoft Excel: From Beginner to Advanced Masterclass">
+                                    <span class="course-type-badge badge-free">
+                                        FREE                                    </span>
+
+                                    
+                                                                            <img src="/uploads/course-thumbnails/7accf5972558c314b54b9b6920270e74.png" 
+                                             alt="Microsoft Excel: From Beginner to Advanced Masterclass" 
+                                             class="course-thumbnail" 
+                                             loading="lazy">
+                                                                    </a>
+
+                                <!-- Card Body -->
+                                <div class="course-card-content">
+                                    <span class="course-category">
+                                        <i class="ri-price-tag-3-line"></i> Excel &amp; Office Productivity                                    </span>
+
+                                    <h3 class="course-card-title">
+                                        <a href="/course.php?slug=excel-masterclass">
+                                            Microsoft Excel: From Beginner to Advanced Masterclass                                        </a>
+                                    </h3>
+
+                                                                            <p class="course-card-desc">The complete Excel bootcamp. Master 50+ formulas, Pivot Tables, Dynamic Arrays, XLOOKUP, charts, and executive dashboards.</p>
+                                    
+                                    <!-- Footer / Price & Action -->
+                                    <div class="course-card-footer">
+                                        <div class="course-price-wrap">
+                                                                                            <span class="price-current price-free">FREE</span>
+                                                                                    </div>
+
+                                        <a href="/course.php?slug=excel-masterclass" class="acs-card-action-btn">
+                                            <span>Enroll Free</span>
+                                            <i class="ri-arrow-right-s-line"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                                                    <article class="course-card">
+                                <!-- 16:9 Thumbnail Area -->
+                                <a href="/course.php?slug=computer-fundamentals" class="course-thumbnail-wrapper" aria-label="Computer Fundamentals &amp; Digital Literacy">
+                                    <span class="course-type-badge badge-free">
+                                        FREE                                    </span>
+
+                                    
+                                                                            <img src="/uploads/course-thumbnails/fd31b9f86b25e6df743c097d787b0df3.png" 
+                                             alt="Computer Fundamentals &amp; Digital Literacy" 
+                                             class="course-thumbnail" 
+                                             loading="lazy">
+                                                                    </a>
+
+                                <!-- Card Body -->
+                                <div class="course-card-content">
+                                    <span class="course-category">
+                                        <i class="ri-price-tag-3-line"></i> Computer Skills                                    </span>
+
+                                    <h3 class="course-card-title">
+                                        <a href="/course.php?slug=computer-fundamentals">
+                                            Computer Fundamentals &amp; Digital Literacy                                        </a>
+                                    </h3>
+
+                                                                            <p class="course-card-desc">Master fundamental computer architecture, Windows operating system essentials, file management, and internet safety.</p>
+                                    
+                                    <!-- Footer / Price & Action -->
+                                    <div class="course-card-footer">
+                                        <div class="course-price-wrap">
+                                                                                            <span class="price-current price-free">FREE</span>
+                                                                                    </div>
+
+                                        <a href="/course.php?slug=computer-fundamentals" class="acs-card-action-btn">
+                                            <span>Enroll Free</span>
+                                            <i class="ri-arrow-right-s-line"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                                            </div>
+
+                    <!-- View More Button Bar -->
+                    <div class="acs-view-more-wrap">
+                        <a href="/courses.php" class="acs-btn-view-more" id="acsViewMoreBtn">
+                            <span>View More Courses</span>
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Scoped Styles (Aligned with Brand Palette) -->
+<style>
+.acs-featured-section,
+.acs-featured-section * {
+    box-sizing: border-box;
+}
+
+.acs-featured-section {
+    --fc-navy: #001D39;
+    --fc-blue: #0A4174;
+    --fc-slate: #49769F;
+    --fc-teal: #4E8EA2;
+    --fc-sky: #7BBDE8;
+    --fc-ice: #BDD8E9;
+    --fc-bg: #f0f5fa;
+    --fc-border: #cbdbe8;
+
+    padding: 4.25rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--fc-bg);
+    border-top: 1px solid var(--fc-border);
+    border-bottom: 1px solid var(--fc-border);
+    overflow-x: clip;
+    color: #0f172a;
+}
+
+.acs-featured-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+.acs-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.acs-header-text {
+    max-width: 720px;
+}
+
+.acs-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--fc-blue);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+}
+
+.acs-section-title {
+    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.22;
+    color: var(--fc-navy);
+}
+
+.acs-section-subtitle {
+    color: #1e293b;
+    font-size: 0.98rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.acs-header-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--fc-blue);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid var(--fc-blue);
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.acs-header-link:hover {
+    color: var(--fc-navy);
+    border-color: var(--fc-navy);
+}
+
+.acs-header-link i {
+    transition: transform 0.2s ease;
+}
+
+.acs-header-link:hover i {
+    transform: translateX(3px);
+}
+
+/* 2-Column Grid Layout */
+.acs-featured-layout {
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 2rem;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Left Filter Sidebar */
+.acs-filter-sidebar {
+    position: sticky;
+    top: 88px;
+    min-width: 0;
+}
+
+.acs-filter-panel {
+    background: #ffffff;
+    border: 1px solid var(--fc-border);
+    border-radius: 8px;
+    padding: 1.15rem;
+}
+
+.acs-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fc-navy);
+    margin: 0 0 0.85rem 0;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--fc-border);
+}
+
+.acs-filter-heading i {
+    color: var(--fc-blue);
+    font-size: 1.05rem;
+}
+
+.acs-filter-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.acs-filter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.62rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.acs-filter-item:hover {
+    background-color: var(--fc-bg);
+    color: var(--fc-blue);
+}
+
+.acs-filter-item.is-active {
+    background-color: var(--fc-navy);
+    color: #ffffff;
+    border-left-color: var(--fc-sky);
+}
+
+.filter-item-badge {
+    font-size: 0.74rem;
+    padding: 0.15rem 0.52rem;
+    border-radius: 9999px;
+    background: var(--fc-bg);
+    color: var(--fc-blue);
+    font-weight: 700;
+    border: 1px solid var(--fc-border);
+}
+
+.acs-filter-item.is-active .filter-item-badge {
+    background: var(--fc-blue);
+    color: #ffffff;
+    border-color: var(--fc-sky);
+}
+
+/* Right Courses Main & Grid */
+.acs-courses-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    transition: opacity 0.2s ease;
+}
+
+.acs-courses-main.is-loading {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 1.35rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.course-card {
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--fc-border);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fc-blue);
+}
+
+.course-thumbnail-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--fc-navy);
+    border-bottom: 1px solid var(--fc-border);
+}
+
+.course-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.course-card:hover .course-thumbnail {
+    transform: scale(1.04);
+}
+
+.course-thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--fc-navy);
+    color: var(--fc-ice);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.course-thumbnail-placeholder i {
+    font-size: 2rem;
+    color: var(--fc-sky);
+}
+
+.course-type-badge {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 2;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-free {
+    background-color: #15803d;
+    color: #ffffff;
+}
+
+.badge-paid {
+    background-color: var(--fc-navy);
+    color: #ffffff;
+    border: 1px solid var(--fc-sky);
+}
+
+.course-card-content {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.course-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--fc-blue);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+}
+
+.course-card-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    line-height: 1.38;
+    margin: 0 0 0.5rem 0;
+}
+
+.course-card-title a {
+    color: var(--fc-navy);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.course-card-title a:hover {
+    color: var(--fc-blue);
+}
+
+.course-card-desc {
+    font-size: 0.86rem;
+    color: #1e293b;
+    line-height: 1.55;
+    margin: 0 0 1.15rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.course-card-footer {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--fc-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.course-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.price-current {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--fc-navy);
+}
+
+.price-free {
+    color: #15803d;
+}
+
+.price-original {
+    font-size: 0.8rem;
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+.acs-card-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.44rem 0.9rem;
+    font-size: 0.83rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background-color: var(--fc-bg);
+    color: var(--fc-blue);
+    border: 1px solid var(--fc-border);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.acs-card-action-btn:hover {
+    background-color: var(--fc-navy);
+    color: #ffffff;
+    border-color: var(--fc-navy);
+}
+
+/* View More Button Section */
+.acs-view-more-wrap {
+    margin-top: 2.25rem;
+    display: flex;
+    justify-content: center;
+}
+
+.acs-btn-view-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 2.1rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background-color: var(--fc-navy);
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.acs-btn-view-more:hover {
+    background-color: var(--fc-blue);
+    color: #ffffff;
+}
+
+/* Empty State */
+.acs-empty-state {
+    background: #ffffff;
+    border: 1px dashed var(--fc-slate);
+    border-radius: 8px;
+    padding: 3.25rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.acs-empty-icon {
+    font-size: 2.8rem;
+    color: var(--fc-slate);
+    margin-bottom: 0.75rem;
+}
+
+.acs-empty-title {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.12rem;
+    color: var(--fc-navy);
+    font-weight: 800;
+}
+
+.acs-empty-desc {
+    color: #1e293b;
+    margin: 0;
+    font-size: 0.92rem;
+}
+
+.acs-empty-reset-btn {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--fc-blue);
+    text-decoration: none;
+}
+
+.acs-empty-reset-btn:hover {
+    text-decoration: underline;
+}
+
+/* Responsive (Tablets & Mobile) */
+@media (max-width: 992px) {
+    .acs-featured-layout {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+    }
+
+    .acs-filter-sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .acs-filter-panel {
+        padding: 0.9rem;
+    }
+
+    .acs-filter-heading {
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .acs-filter-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+    }
+
+    .acs-filter-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .acs-filter-item {
+        flex-shrink: 0;
+        gap: 0.5rem;
+        padding: 0.48rem 0.85rem;
+        font-size: 0.85rem;
+        border-left: none;
+        border: 1px solid var(--fc-border);
+    }
+
+    .acs-filter-item.is-active {
+        border-color: var(--fc-navy);
+    }
+}
+
+@media (max-width: 600px) {
+    .acs-featured-section {
+        padding: 3rem 0;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+    }
+
+    .acs-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+    .acs-btn-view-more {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<!-- Instant AJAX Category Switching (Zero Page Jump, URL Fallback Intact) -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+
+    const section   = document.getElementById('featured-courses-section');
+    const container = document.getElementById('acsCoursesContainer');
+    const nav       = document.getElementById('acsCategoryNav');
+    const dirLink   = document.getElementById('acsHeaderDirLink');
+
+    if (!section || !container || !nav) return;
+
+    function loadCategory(url, slug) {
+        container.classList.add('is-loading');
+
+        // Update active pill immediately
+        nav.querySelectorAll('.acs-filter-item').forEach(item => {
+            item.classList.toggle('is-active', item.getAttribute('data-filter') === slug);
+        });
+
+        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(res => res.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc    = parser.parseFromString(html, 'text/html');
+                const newContent = doc.getElementById('acsCoursesContainer');
+                const newDirLink = doc.getElementById('acsHeaderDirLink');
+
+                if (newContent) {
+                    container.innerHTML = newContent.innerHTML;
+                }
+                if (newDirLink && dirLink) {
+                    dirLink.setAttribute('href', newDirLink.getAttribute('href'));
+                }
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', url.split('#')[0]);
+                }
+            })
+            .catch(() => {
+                window.location.href = url;
+            })
+            .finally(() => {
+                container.classList.remove('is-loading');
+            });
+    }
+
+    section.addEventListener('click', function (e) {
+        const trigger = e.target.closest('a[data-filter]');
+        if (!trigger) return;
+        e.preventDefault();
+        loadCategory(trigger.getAttribute('href'), trigger.getAttribute('data-filter'));
+    });
+});
+</script>    
+    
+<section class="acs-home-about" id="about-acs-section" aria-label="About ACS Education Private Limited">
+    <div class="acs-ha-container">
+
+        <!-- Main 2-Column Editorial Split -->
+        <div class="acs-ha-grid">
+
+            <!-- LEFT COLUMN: Corporate Story & Actions -->
+            <div class="acs-ha-content">
+                <span class="acs-ha-eyebrow">
+                    <i class="ri-building-2-line"></i> ABOUT ACS EDUCATION PRIVATE LIMITED
+                </span>
+
+                <h2 class="acs-ha-title">
+                    Empowering Education. Developing Skills. Creating Opportunities.
+                </h2>
+
+                <p class="acs-ha-lead">
+                    <strong>ACS Education Private Limited</strong> is an Indian Education and Skill Development company committed to making quality computer education, vocational training, and digital learning accessible to everyone.
+                </p>
+
+                <p class="acs-ha-text">
+                    Operating under our education brand <strong>ACS – All Computer Skills</strong>, we bridge the digital skills gap through practical classroom training, online education, blended learning, and authorized franchise training centres across India.
+                </p>
+
+                <!-- Statutory Registration Strip (Flat Hairline Badges) -->
+                <div class="acs-ha-reg-bar">
+                    <div class="acs-ha-reg-item">
+                        <i class="ri-government-fill"></i>
+                        <div>
+                            <span class="reg-label">MCA Registered (Companies Act, 2013)</span>
+                            <span class="reg-val">CIN: U85499BR2026PTC089641</span>
+                        </div>
+                    </div>
+                    <div class="acs-ha-reg-item">
+                        <i class="ri-verified-badge-fill"></i>
+                        <div>
+                            <span class="reg-label">MSME Micro Enterprise</span>
+                            <span class="reg-val">UDYAM-BR-31-0070170</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="acs-ha-actions">
+                    <a href="/about.php" class="acs-ha-btn-primary">
+                        <span>Read Full Company Profile</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </a>
+                    <a href="/franchise.php" class="acs-ha-btn-outline">
+                        <i class="ri-handshake-line"></i>
+                        <span>Partner With Us</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: 4 Core Pillars (Clean Hairline Rows, No Box Shadows) -->
+            <div class="acs-ha-pillars">
+                <div class="acs-ha-pillar-row">
+                    <div class="acs-ha-pillar-icon">
+                        <i class="ri-computer-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="acs-ha-pillar-title">Practical Computer & Vocational Training</h3>
+                        <p class="acs-ha-pillar-desc">
+                            Job-oriented programmes in Computer Fundamentals, MS Office, Advanced Excel, Tally Prime, Coding, and Digital Productivity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="acs-ha-pillar-row">
+                    <div class="acs-ha-pillar-icon">
+                        <i class="ri-store-2-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="acs-ha-pillar-title">Authorized Franchise & Centre Network</h3>
+                        <p class="acs-ha-pillar-desc">
+                            Supporting educators and entrepreneurs to launch and operate standardized computer training centres with full academic backing.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="acs-ha-pillar-row">
+                    <div class="acs-ha-pillar-icon">
+                        <i class="ri-macbook-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="acs-ha-pillar-title">Digital Portal & Bilingual Resources</h3>
+                        <p class="acs-ha-pillar-desc">
+                            Dedicated student and centre dashboards with Hindi-English study notes, online assessments, and instant result tracking.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="acs-ha-pillar-row">
+                    <div class="acs-ha-pillar-icon">
+                        <i class="ri-award-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="acs-ha-pillar-title">Verifiable Marksheets & Certification</h3>
+                        <p class="acs-ha-pillar-desc">
+                            Transparent evaluation and digitally verifiable credentials that enhance career readiness for students across India.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Scoped Styles (Flat Brand Palette, Black & Dark Blue Typography) -->
+<style>
+.acs-home-about,
+.acs-home-about * {
+    box-sizing: border-box;
+}
+
+.acs-home-about {
+    --ha-navy: #001D39;
+    --ha-blue: #0A4174;
+    --ha-slate: #49769F;
+    --ha-teal: #4E8EA2;
+    --ha-sky: #7BBDE8;
+    --ha-ice: #BDD8E9;
+    --ha-bg: #f0f5fa;
+    --ha-border: #cbdbe8;
+
+    padding: 4.75rem 0;
+    width: 100%;
+    max-width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid var(--ha-border);
+    border-bottom: 1px solid var(--ha-border);
+    overflow-x: clip;
+    color: #0f172a;
+}
+
+.acs-ha-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+/* 2-Column Editorial Split */
+.acs-ha-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.75rem;
+    align-items: start;
+}
+
+/* Left Column */
+.acs-ha-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ha-blue);
+    margin-bottom: 0.65rem;
+}
+
+.acs-ha-title {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.24;
+    color: var(--ha-navy);
+    margin: 0 0 1.15rem 0;
+    letter-spacing: -0.02em;
+}
+
+.acs-ha-lead {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #0f172a;
+    margin: 0 0 1rem 0;
+}
+
+.acs-ha-text {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #1e293b;
+    margin: 0 0 1.65rem 0;
+}
+
+/* Statutory Registration Strip */
+.acs-ha-reg-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    margin-bottom: 1.85rem;
+    border-top: 1px solid var(--ha-border);
+    border-bottom: 1px solid var(--ha-border);
+}
+
+.acs-ha-reg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.acs-ha-reg-item i {
+    font-size: 1.35rem;
+    color: var(--ha-blue);
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+.acs-ha-reg-item .reg-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.acs-ha-reg-item .reg-val {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ha-navy);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    margin-top: 0.15rem;
+}
+
+/* Action Buttons */
+.acs-ha-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.acs-ha-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background-color: var(--ha-navy);
+    color: #ffffff;
+    text-decoration: none;
+    border: 1.5px solid var(--ha-navy);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.acs-ha-btn-primary:hover {
+    background-color: var(--ha-blue);
+    border-color: var(--ha-blue);
+    color: #ffffff;
+}
+
+.acs-ha-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background-color: var(--ha-bg);
+    color: var(--ha-navy);
+    text-decoration: none;
+    border: 1.5px solid var(--ha-blue);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acs-ha-btn-outline:hover {
+    background-color: var(--ha-blue);
+    color: #ffffff;
+}
+
+/* Right Column: Clean Pillar Rows (No Boxy Cards) */
+.acs-ha-pillars {
+    border-left: 3px solid var(--ha-blue);
+    padding-left: 2.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.acs-ha-pillar-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--ha-border);
+}
+
+.acs-ha-pillar-row:first-child {
+    padding-top: 0.25rem;
+}
+
+.acs-ha-pillar-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+}
+
+.acs-ha-pillar-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    background-color: var(--ha-bg);
+    border: 1.5px solid var(--ha-blue);
+    color: var(--ha-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.acs-ha-pillar-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ha-navy);
+    margin: 0 0 0.3rem 0;
+    line-height: 1.35;
+}
+
+.acs-ha-pillar-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+    .acs-ha-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+    }
+
+    .acs-ha-pillars {
+        border-left: none;
+        padding-left: 0;
+        border-top: 2px solid var(--ha-blue);
+        padding-top: 1.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .acs-home-about {
+        padding: 3.25rem 0;
+    }
+
+    .acs-ha-reg-bar {
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
+    }
+
+    .acs-ha-actions {
+        flex-direction: column;
+    }
+
+    .acs-ha-btn-primary,
+    .acs-ha-btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+    <!-- 4. Why Choose ACS / Value Proposition -->
+    </main>
+
+
+<!-- Google Fonts & Remix Icon CDN v4.9.0 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   ACS Official Footer Styles (Navy Blue & Ice Blue Palette)
+   ========================================================================== */
+:root {
+    --acs-navy-deep: #001D39;
+    --acs-blue-primary: #0A4174;
+    --acs-steel: #49769F;
+    --acs-sky-accent: #7BBDE8;
+    --acs-ice-blue: #BDD8E9;
+    --acs-bg-subtle: #f0f5fa;
+    --acs-border: #cbdbe8;
+}
+
+.site-footer {
+    background-color: var(--acs-navy-deep);
+    border-top: 3px solid var(--acs-blue-primary);
+    color: var(--acs-ice-blue);
+    padding-top: 3.25rem;
+    padding-bottom: 1.75rem;
+    margin-top: auto;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 0.95fr 1.1fr 1.15fr 1.35fr;
+    gap: 2rem;
+    margin-bottom: 2.75rem;
+}
+
+/* Col 1: Brand & Logo */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    margin-bottom: 1.1rem;
+    text-decoration: none;
+    line-height: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.footer-logo-img {
+    height: 44px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-desc {
+    font-size: 0.88rem;
+    color: var(--acs-ice-blue);
+    opacity: 0.85;
+    line-height: 1.65;
+    max-width: 310px;
+    margin: 0 0 1.15rem 0;
+}
+
+.footer-reg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--acs-sky-accent);
+    background: rgba(123, 189, 232, 0.1);
+    border: 1px solid rgba(123, 189, 232, 0.22);
+    padding: 0.32rem 0.7rem;
+    border-radius: 6px;
+    margin-bottom: 1.15rem;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(123, 189, 232, 0.12);
+    border: 1px solid rgba(123, 189, 232, 0.22);
+    color: var(--acs-sky-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.footer-social-btn:hover {
+    background: var(--acs-blue-primary);
+    color: #ffffff;
+    border-color: var(--acs-sky-accent);
+    transform: translateY(-2px);
+}
+
+/* Footer Navigation & Columns */
+.footer-col-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 1.15rem 0;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-accordion-icon {
+    display: none;
+    font-size: 1.2rem;
+    color: var(--acs-sky-accent);
+    transition: transform 0.25s ease;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+}
+
+.footer-links li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-links a {
+    color: var(--acs-ice-blue);
+    opacity: 0.88;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+    transition: color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.footer-links a:hover {
+    color: var(--acs-sky-accent);
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+.footer-link-icon {
+    flex-shrink: 0;
+    color: var(--acs-sky-accent);
+    font-size: 1rem;
+    width: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portal-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.35rem;
+}
+
+.portal-link-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.38rem 0.72rem;
+    border-radius: 7px;
+    background: var(--acs-blue-primary);
+    border: 1px solid rgba(123, 189, 232, 0.3);
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.portal-link-badge:hover {
+    background: var(--acs-sky-accent);
+    color: var(--acs-navy-deep) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(189, 216, 233, 0.15);
+    font-size: 0.84rem;
+    color: var(--acs-ice-blue);
+    opacity: 0.88;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+}
+
+.footer-bottom-links a {
+    color: var(--acs-ice-blue);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: var(--acs-sky-accent);
+}
+
+.footer-bottom-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--acs-sky-accent);
+    font-weight: 600;
+}
+
+/* Back to Top Floating Button */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 42px;
+    height: 42px;
+    background: var(--acs-blue-primary);
+    color: #ffffff;
+    border: 1.5px solid var(--acs-sky-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 29, 57, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 990;
+}
+
+.back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    background: var(--acs-sky-accent);
+    color: var(--acs-navy-deep);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Mobile Responsive Adjustments & Collapsible Accordion
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-desc {
+        max-width: 540px;
+    }
+}
+
+@media (max-width: 720px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 2.25rem;
+        padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .footer-brand {
+        padding-bottom: 1.15rem;
+        border-bottom: 1px solid rgba(189, 216, 233, 0.15);
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-logo-img {
+        height: 40px;
+    }
+
+    .footer-col {
+        border-bottom: 1px solid rgba(189, 216, 233, 0.15);
+        padding: 0.45rem 0;
+    }
+
+    .footer-col-title {
+        cursor: pointer;
+        margin: 0;
+        padding: 0.65rem 0;
+        user-select: none;
+    }
+
+    .footer-accordion-icon {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .footer-col.open .footer-accordion-icon {
+        transform: rotate(180deg);
+    }
+
+    .footer-col .footer-links {
+        display: none;
+        padding: 0.4rem 0 1rem 0;
+        gap: 0.78rem;
+    }
+
+    .footer-col.open .footer-links {
+        display: flex;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.65rem;
+    }
+
+    .back-to-top-btn {
+        bottom: 18px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+    }
+}
+</style>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Col 1: Brand & Corporate Identity -->
+            <div class="footer-brand">
+                <a href="/index.php" class="footer-brand-logo" aria-label="ACS Education Private Limited">
+                    <img src="/uploads/ACS_Logo.png" alt="ACS Logo" class="footer-logo-img" onerror="this.src='https://ui-avatars.com/api/?name=ACS&background=0A4174&color=fff&bold=true'">
+                </a>
+                <p class="footer-desc">
+                    ACS Education Private Limited — Empowering practical computer education, vocational training, and skill development across authorized ACS study centers.
+                </p>
+                <div class="footer-reg-pill">
+                    <i class="ri-verified-badge-fill"></i>
+                    <span>MCA • STARTUP INDIA • MSME (UDYAM)</span>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+                        <i class="ri-youtube-fill"></i>
+                    </a>
+                    <a href="https://wa.me/919241588733" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp">
+                        <i class="ri-whatsapp-line"></i>
+                    </a>
+                    <a href="https://Deepak institute of it &  management.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Website">
+                        <i class="ri-global-line"></i>
+                    </a>
+                    <a href="mailto:Deepak institute of it &  managementeducation@gmail.com" class="footer-social-btn" aria-label="Email">
+                        <i class="ri-mail-send-line"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div class="footer-col">
+                <h4 class="footer-col-title" tabindex="0" role="button" aria-expanded="false">
+                    <span>Quick Links</span>
+                    <i class="ri-arrow-down-s-line footer-accordion-icon"></i>
+                </h4>
+                <ul class="footer-links">
+                    <li><a href="/index.php">Home</a></li>
+                    <li><a href="/about.php">About Us</a></li>
+                    <li><a href="/courses.php">All Courses</a></li>
+                    <li><a href="/franchise.php">Apply for Center</a></li>
+                    <li><a href="/gallery.php">Gallery</a></li>
+                    <li><a href="/downloads.php">Downloads & Syllabus</a></li>
+                    <li><a href="/contact.php">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Authorizations -->
+            <div class="footer-col">
+                <h4 class="footer-col-title" tabindex="0" role="button" aria-expanded="false">
+                    <span>Authorizations</span>
+                    <i class="ri-arrow-down-s-line footer-accordion-icon"></i>
+                </h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="/authorizations/iso.php">
+                            <i class="ri-award-line footer-link-icon"></i> ISO Certificate
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/incorporation.php">
+                            <i class="ri-government-line footer-link-icon"></i> Incorporation (MCA)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/gst.php">
+                            <i class="ri-file-list-3-line footer-link-icon"></i> GST Registration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/startup-india.php">
+                            <i class="ri-rocket-2-line footer-link-icon"></i> Startup India
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/authorizations/msme.php">
+                            <i class="ri-building-4-line footer-link-icon"></i> MSME (Udyam)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Student Zone -->
+            <div class="footer-col">
+                <h4 class="footer-col-title" tabindex="0" role="button" aria-expanded="false">
+                    <span>Student Zone</span>
+                    <i class="ri-arrow-down-s-line footer-accordion-icon"></i>
+                </h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="/acs/verify-registration.php">
+                            <i class="ri-user-follow-line footer-link-icon"></i> Verify Registration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/verify-certificate.php">
+                            <i class="ri-verified-badge-line footer-link-icon"></i> Verify Certificate
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/verify-marksheet.php">
+                            <i class="ri-file-check-line footer-link-icon"></i> Verify Marksheet
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/center/center-verify.php">
+                            <i class="ri-home-office-line footer-link-icon"></i> Verify Study Center
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/acs/stu-verify.php">
+                            <i class="ri-bar-chart-box-line footer-link-icon"></i> Check Result
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/login.php">
+                            <i class="ri-login-box-line footer-link-icon"></i> Student Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 5: Contact & Portals -->
+            <div class="footer-col">
+                <h4 class="footer-col-title" tabindex="0" role="button" aria-expanded="false">
+                    <span>Contact & Portals</span>
+                    <i class="ri-arrow-down-s-line footer-accordion-icon"></i>
+                </h4>
+                <ul class="footer-links">
+                    <li>
+                        <i class="ri-mail-line footer-link-icon"></i>
+                        <a href="mailto:Deepak institute of it &  managementeducation@gmail.com">deepakinstitute2002@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="ri-phone-line footer-link-icon"></i>
+                        <a href="tel:+919241588733">+91 6299219812</a>
+                    </li>
+                    <li>
+                        <i class="ri-whatsapp-line footer-link-icon"></i>
+                        <a href="https://wa.me/919241588733" target="_blank" rel="noopener">WhatsApp Support</a>
+                    </li>
+                    <li>
+                        <i class="ri-time-line footer-link-icon"></i>
+                        <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
+                    </li>
+                    <li>
+                        <div class="portal-badges-row">
+                            <a href="/acs/auth/center_login.php" class="portal-link-badge">
+                                <i class="ri-building-2-line"></i> Center Login
+                            </a>
+                            <a href="/admin/login.php" class="portal-link-badge">
+                                <i class="ri-shield-user-line"></i> Admin Access
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Bottom Legal -->
+        <div class="footer-bottom">
+            <div>© 2026 ACS — All Computer Skills. All rights reserved.</div>
+            <div class="footer-bottom-links">
+                <a href="/privacy-policy.php">Privacy Policy</a>
+                <a href="/terms.php">Terms & Conditions</a>
+                <a href="/refund-policy.php">Refund Policy</a>
+            </div>
+            <div class="footer-bottom-badge">
+                <i class="ri-shield-check-line"></i>
+                <span>ACS Computer Education • Authorized Learning Portal</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+</button>
+
+<!-- Inline JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Mobile Collapsible Accordion for Footer Columns
+    const footerHeaders = document.querySelectorAll('.footer-col-title');
+    
+    footerHeaders.forEach(function(header) {
+        header.addEventListener('click', function() {
+            if (window.innerWidth <= 600) {
+                const parentCol = this.closest('.footer-col');
+                const isOpen = parentCol.classList.contains('open');
+                
+                document.querySelectorAll('.footer-col').forEach(function(col) {
+                    col.classList.remove('open');
+                    const title = col.querySelector('.footer-col-title');
+                    if (title) title.setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isOpen) {
+                    parentCol.classList.add('open');
+                    this.setAttribute('aria-expanded', 'true');
+                }
+            }
+        });
+
+        header.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    });
+
+    // 2. Scroll to Top Floating Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+});
+</script>
+
+<!-- External Scripts (if any) -->
+    <script src="/assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DEEPAK INSTITUTE OF IT & MANAGEMENT | Official Portal</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#06163e;
+      --blue:#075bc7;
+      --cyan:#09a8c5;
+      --gold:#ffc928;
+      --bg:#f1f6ff;
+      --text:#14264b;
+      --muted:#60708b;
+    }
+    body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    
+    /* Top Live Bar */
+    .topbar{background:#030c24;color:#fff;font-size:13px;padding:7px 4%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #16306e}
+    .topbar a{color:var(--gold);text-decoration:none;font-weight:600}
+    .ticker-wrap{flex:1;min-width:240px;overflow:hidden;white-space:nowrap;margin:0 12px}
+    .ticker-move{display:inline-block;padding-left:100%;animation:ticker 28s linear infinite}
+    .ticker-move:hover{animation-play-state:paused}
+    @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+    /* Header */
+    header{background:linear-gradient(120deg,#06163e,#075bc7,#09a8c5);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .header-left{display:flex;align-items:center;gap:16px}
+    .logo-box{width:86px;height:86px;border-radius:50%;border:3px solid var(--gold);background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 15px rgba(0,0,0,0.4)}
+    .logo-box img{width:100%;height:100%;object-fit:cover}
+    .brand h1{color:var(--gold);font-size:clamp(22px,3.2vw,32px);letter-spacing:.5px;line-height:1.2}
+    .brand p{font-size:14px;opacity:.95}
+    .header-badges{display:flex;gap:10px;flex-wrap:wrap}
+    .h-badge{background:rgba(255,255,255,0.14);border:1px solid rgba(255,201,40,0.5);padding:6px 12px;border-radius:8px;font-size:12px;text-align:center}
+    .h-badge strong{display:block;color:var(--gold);font-size:13px}
+
+    /* Sticky Navigation */
+    nav{background:var(--navy);display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px 8px;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(6,22,62,0.25)}
+    nav button{background:transparent;border:0;color:white;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer;transition:.2s}
+    nav button:hover,nav button.active{background:var(--gold);color:#10224b}
+
+    /* Sections & Hero */
+    .page-section{display:none;animation:fadeIn .3s ease}
+    .page-section.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+    .hero,.page-hero{padding:52px 6%;text-align:center;color:white;background:linear-gradient(120deg,#06163ee8,#075bc7dd),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400') center/cover}
+    .hero h2,.page-hero h2{font-size:clamp(26px,4.5vw,42px);color:var(--gold);margin-bottom:10px}
+    .hero p,.page-hero p{max-width:780px;margin:0 auto 14px;font-size:16px}
+
+    .btn{display:inline-block;background:var(--gold);color:#10224b;text-decoration:none;border:0;border-radius:25px;padding:11px 22px;margin:6px 4px;font-weight:bold;cursor:pointer;font-size:14px;transition:.2s}
+    .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+
+    .container{max-width:1180px;margin:auto;padding:32px 18px}
+    .section-title{text-align:center;color:#074a9f;font-size:28px;margin-bottom:8px}
+    .sub{text-align:center;color:var(--muted);margin:0 auto 24px;max-width:720px}
+
+    /* Quick Action Boxes (giitm.org style) */
+    .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:-32px;position:relative;z-index:10}
+    .q-box{background:#fff;border-radius:14px;padding:18px 12px;text-align:center;box-shadow:0 8px 22px rgba(10,36,88,0.12);border-bottom:4px solid var(--blue);cursor:pointer;transition:.25s}
+    .q-box:hover{transform:translateY(-5px);border-bottom-color:var(--gold)}
+    .q-icon{font-size:28px;margin-bottom:6px}
+    .q-box h4{color:var(--navy);font-size:14.5px}
+
+    /* Grids & Cards */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+    .three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+    .card,.panel,.info{background:white;border-radius:16px;overflow:hidden;box-shadow:0 9px 24px #183e7618;border:1px solid #dce8f8}
+    .card{transition:.25s;display:flex;flex-direction:column}
+    .card:hover{transform:translateY(-5px)}
+    .card img{width:100%;height:155px;object-fit:cover}
+    .card-body{padding:17px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card h3{color:#0752ad;margin-bottom:6px;font-size:18px}
+    .card p{color:var(--muted);font-size:14px;margin-bottom:10px}
+    .tag{display:inline-block;background:#e6f0ff;color:#0752ad;font-size:11.5px;font-weight:bold;padding:3px 9px;border-radius:12px;margin-bottom:8px;width:fit-content}
+    .panel{padding:24px;margin-top:20px}
+
+    /* Live Feed Boxes (Recent Students & News) */
+    .feed-header{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;padding:12px 16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+    .feed-header span{background:var(--gold);color:#10224b;font-size:11px;padding:2px 8px;border-radius:10px}
+    .feed-list{padding:14px 16px;max-height:290px;overflow-y:auto}
+    .feed-item{padding:10px 0;border-bottom:1px dashed #d7e4f7;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px}
+    .feed-item:last-child{border-bottom:0}
+    .student-avatar{width:38px;height:38px;border-radius:50%;background:#075bc7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+
+    /* Syllabus & Tables */
+    .syllabus{display:none;border-top:4px solid var(--gold)}
+    .syllabus.show{display:block}
+    .syllabus ul{padding-left:22px;line-height:1.9;columns:2;margin:12px 0}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+    th,td{border:1px solid #cbd7e8;padding:10px;text-align:left}
+    th{background:#074a9f;color:#fff}
+
+    /* Forms */
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    label{font-weight:bold;font-size:13.5px;color:#14264b}
+    input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7e8;border-radius:9px;margin-top:5px;font:inherit;background:#fff}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(7,91,199,0.12)}
+    textarea{min-height:95px}
+    .full{grid-column:1/-1}
+    .notice{background:#fff7d6;border-left:4px solid var(--gold);padding:14px;border-radius:8px;margin:18px 0;font-size:14px}
+
+    /* Filter Pills */
+    .filter-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .filter-btn{background:#fff;border:1px solid #bfd4f2;color:#074a9f;padding:7px 15px;border-radius:20px;font-weight:600;cursor:pointer;font-size:13px}
+    .filter-btn.active,.filter-btn:hover{background:#074a9f;color:#fff}
+
+    /* Portal Tabs (Student / Franchise Login & Verification) */
+    .portal-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:2px solid #dce8f8;padding-bottom:10px}
+    .p-tab{background:#e8f0fe;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;color:#06163e;cursor:pointer}
+    .p-tab.active{background:var(--blue);color:#fff}
+    .p-pane{display:none}
+    .p-pane.active{display:block}
+
+    /* Certificate / Marksheet Box */
+    .cert-box{border:8px double #b8860b;background:#fffdf5;padding:28px;border-radius:12px;margin-top:16px;text-align:center;position:relative}
+    .cert-box h2{color:#06163e;font-size:26px}
+    .cert-box h3{color:#b22222;margin:6px 0}
+
+    /* Govt & Partner Badges */
+    .govt-strip{background:#fff;border-top:1px solid #dce8f8;border-bottom:1px solid #dce8f8;padding:18px 5%;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;align-items:center}
+    .govt-pill{background:#f4f8ff;border:1px solid #cdddf5;padding:10px 18px;border-radius:10px;font-weight:bold;color:#06163e;text-decoration:none;font-size:13.5px}
+    .govt-pill:hover{border-color:var(--blue);color:var(--blue)}
+
+    /* Footer */
+    footer{background:var(--navy);color:white;padding:36px 5% 22px;margin-top:36px}
+    .footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;text-align:left;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15)}
+    footer h4{color:var(--gold);margin-bottom:10px;font-size:16px}
+    footer p,footer a{color:#dbe6ff;font-size:13.5px;text-decoration:none;display:block;margin-bottom:6px}
+    footer a:hover{color:var(--gold)}
+    .copyright{text-align:center;padding-top:16px;font-size:13px;color:#aebfe0}
+
+    @media(max-width:780px){
+      .two-col{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      .syllabus ul{columns:1}
+      header{justify-content:center;text-align:center}
+      .header-left{flex-direction:column}
+      nav button{font-size:12.5px;padding:8px 11px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP LIVE MARQUEE BAR -->
+  <div class="topbar">
+    <div>📞 <a href="tel:8750092908">8750092908</a> | <a href="tel:7982716233">7982716233</a></div>
+    <div class="ticker-wrap">
+      <div class="ticker-move">
+        🎓 Admissions Open 2026–27: DCA, ADCA, MDCA, Tally Prime with GST, Programming (C, C++, Java, Python), Web Designing, Digital Marketing &amp; University Degree Guidance | 🌐 Apply Online or Visit Centre Today!
+      </div>
+    </div>
+    <div>✉️ <a href="mailto:dg.globalinstitute@gmail.com">dg.globalinstitute@gmail.com</a></div>
+  </div>
+
+  <!-- HEADER WITH OFFICIAL LOGO -->
+  <header>
+    <div class="header-left">
+      <div class="logo-box">
+        <!-- Put logo.png in same folder; fallback crisp SVG matches your winged-D Deepak Institute logo -->
+        <img src="logo.png" alt="Deepak Institute Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg style="display:none;width:100%;height:100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5d061"/>
+              <stop offset="50%" stop-color="#d49b27"/>
+              <stop offset="100%" stop-color="#f7dc79"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="95" fill="#000000" stroke="url(#goldGrad)" stroke-width="6"/>
+          <!-- Left Wing -->
+          <path d="M58 92 C35 82,18 66,12 52 C20 68,34 80,55 88 C32 84,15 74,8 64 C18 78,34 88,54 94 C32 94,16 90,10 84 C20 94,35 100,55 101 C36 104,22 104,16 101 C26 108,40 110,58 107 Z" fill="url(#goldGrad)"/>
+          <!-- Right Wing -->
+          <path d="M142 92 C165 82,182 66,188 52 C180 68,166 80,145 88 C168 84,185 74,192 64 C182 78,166 88,146 94 C168 94,184 90,190 84 C180 94,165 100,145 101 C164 104,178 104,184 101 C174 108,160 110,142 107 Z" fill="url(#goldGrad)"/>
+          <!-- Main Gold D -->
+          <path d="M62 56 H104 C132 56,144 74,144 98 C144 122,132 140,104 140 H62 Z M80 72 V124 H102 C118 124,125 113,125 98 C125 83,118 72,102 72 Z" fill="url(#goldGrad)" stroke="#000" stroke-width="2"/>
+          <!-- Inner Red D Accent -->
+          <path d="M84 78 H101 C113 78,119 86,119 98 C119 110,113 118,101 118 H84 V112 H100 C109 112,113 106,113 98 C113 90,109 84,100 84 H84 Z" fill="#d91e18"/>
+          <!-- Bottom Text -->
+          <text x="100" y="162" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="18.5" fill="#d91e18" stroke="#ffffff" stroke-width="0.9" paint-order="stroke">Deepak Institute</text>
+        </svg>
+      </div>
+      <div class="brand">
+        <h1>DEEPAK INSTITUTE OF IT &amp; MANAGEMENT</h1>
+        <p>Learn • Grow • Succeed | Skill Development, Computer Education &amp; Academic Guidance</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="h-badge"><strong>ISO &amp; Skill Oriented</strong>Practical IT Training</div>
+      <div class="h-badge"><strong>Head Office</strong>Plot No. 75, Najafgarh, New Delhi</div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION MENU -->
+  <nav id="mainNav">
+    <button class="active" onclick="showSection('home',this)">🏠 Home</button>
+    <button onclick="showSection('courses',this)">💻 Computer Courses</button>
+    <button onclick="showSection('ugpg',this)">🎓 UG / PG Courses</button>
+    <button onclick="showSection('admission',this)">📝 Admission Enquiry</button>
+    <button onclick="showSection('franchise',this)">🤝 Franchise</button>
+    <button onclick="showSection('portal',this)">🔐 Student &amp; Franchise Login</button>
+    <button onclick="showSection('contact',this)">📞 Contact Us</button>
+  </nav>
+
+  <!-- ==================== 1. HOME PAGE SECTION ==================== -->
+  <section id="home" class="page-section active">
+    <div class="hero">
+      <h2>Welcome to Deepak Institute of IT &amp; Management</h2>
+      <p>Empowering students with job-ready Computer Education, Programming, Tally GST, Digital Marketing, Vocational Training &amp; Higher Education Guidance across India.</p>
+      <button class="btn" onclick="showSection('admission')">Apply for Admission</button>
+      <button class="btn btn-outline" onclick="showSection('courses')">Explore 20+ Courses</button>
+      <button class="btn" onclick="showSection('portal')">Verify Certificate / Login</button>
+    </div>
+
+    <div class="container">
+      <!-- 6 Quick Boxes (GIITM Style) -->
+      <div class="quick-grid">
+        <div class="q-box" onclick="showSection('admission')">
+          <div class="q-icon">📝</div>
+          <h4>Online Registration</h4>
+        </div>
+        <div class="q-box" onclick="showSection('portal');switchPortalTab('verifyTab')">
+          <div class="q-icon">✅</div>
+          <h4>Student Verification</h4>
+        </div>
+        <div class="q-box" onclick="showSection('portal');switchPortalTab('certTab')">
+          <div class="q-icon">🏆</div>
+          <h4>Marksheet &amp; Certificate</h4>
+        </div>
+        <div class="q-box" onclick="showSection('courses')">
+          <div class="q-icon">💻</div>
+          <h4>Programming &amp; IT</h4>
+        </div>
+        <div class="q-box" onclick="showSection('ugpg')">
+          <div class="q-icon">🎓</div>
+          <h4>UG / PG Programmes</h4>
+        </div>
+        <div class="q-box" onclick="showSection('franchise')">
+          <div class="q-icon">🏢</div>
+          <h4>Apply for Franchise</h4>
+        </div>
+      </div>
+
+      <!-- About Deepak Institute + Live Feeds -->
+      <div class="two-col" style="margin-top:34px">
+        <div class="panel" style="margin-top:0">
+          <span class="tag">ABOUT OUR INSTITUTION</span>
+          <h2 style="color:#074a9f;margin-bottom:10px">About Deepak Institute of IT &amp; Management</h2>
+          <p style="margin-bottom:12px">
+            <strong>Deepak Institute of IT &amp; Management</strong> is dedicated to bridging the digital divide by providing affordable, practical, and industry-aligned computer literacy, software programming, accounting, and vocational skill development programmes.
+          </p>
+          <p style="margin-bottom:14px">
+            With modern computer labs, experienced faculty, project-based learning, and transparent student verification, we prepare learners for government exams, corporate jobs, freelancing, and entrepreneurship.
+          </p>
+          <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">
+            <div style="background:#f1f6ff;padding:10px;border-radius:10px"><strong>🖥️ 100% Practical</strong><br><small>Hands-on lab sessions daily</small></div>
+            <div style="background:#f1f6ff;padding:10px;border-radius:10px"><strong>📜 Verifiable Certificates</strong><br><small>Online ID &amp; Marksheet check</small></div>
+            <div style="background:#f1f6ff;padding:10px;border-radius:10px"><strong>👨‍💻 Coding &amp; Web Dev</strong><br><small>C, C++, Java, Python, HTML/JS</small></div>
+            <div style="background:#f1f6ff;padding:10px;border-radius:10px"><strong>🤝 Pan-India Network</strong><br><small>Study Centre &amp; Franchise Support</small></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- Recent Joined Students -->
+          <div class="card">
+            <div class="feed-header">👨‍🎓 Recent Joined Students <span>LIVE 2026</span></div>
+            <div class="feed-list" id="recentStudentsList"></div>
+          </div>
+
+          <!-- News & Events -->
+          <div class="card">
+            <div class="feed-header">📢 Latest News &amp; Events <span>UPDATES</span></div>
+            <div class="feed-list">
+              <div class="feed-item"><div><strong>New Batch Alert:</strong> ADCA, Tally Prime &amp; Python Programming batches starting every Monday.</div><small style="color:#075bc7;font-weight:bold">NEW</small></div>
+              <div class="feed-item"><div><strong>NIOS &amp; University Guidance:</strong> 10th/12th &amp; UG/PG session enquiry open at Study Centre.</div><small style="color:#075bc7;font-weight:bold">OPEN</small></div>
+              <div class="feed-item"><div><strong>Typing &amp; Skill Workshop:</strong> Free Hindi &amp; English typing speed test every Saturday.</div><small style="color:#075bc7;font-weight:bold">EVENT</small></div>
+              <div class="feed-item"><div><strong>Franchise Expansion 2026:</strong> Applications invited for authorized training centres across all states.</div><small style="color:#075bc7;font-weight:bold">APPLY</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Courses Preview -->
+      <h2 class="section-title" style="margin-top:38px">Popular Career &amp; Programming Courses</h2>
+      <p class="sub">Click on any course to view full syllabus or apply online.</p>
+      <div id="homeFeaturedCourses" class="grid"></div>
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn btn-blue" onclick="showSection('courses')">View All 20 Courses →</button>
+      </div>
+    </div>
+
+    <!-- Digital India / NIELIT Strip -->
+    <div class="govt-strip">
+      <a class="govt-pill" href="https://www.digitalindia.gov.in" target="_blank" rel="noopener">🇮🇳 Digital India Initiative (digitalindia.gov.in)</a>
+      <a class="govt-pill" href="https://www.nielit.gov.in" target="_blank" rel="noopener">🏛️ NIELIT India (nielit.gov.in)</a>
+      <a class="govt-pill" href="https://www.skillindia.gov.in" target="_blank" rel="noopener">🛠️ Skill India Mission</a>
+      <a class="govt-pill" href="https://www.nios.ac.in" target="_blank" rel="noopener">📚 NIOS Open Schooling</a>
+    </div>
+  </section>
+
+  <!-- ==================== 2. COMPUTER COURSES SECTION ==================== -->
+  <section id="courses" class="page-section">
+    <div class="page-hero">
+      <h2>Explore All Computer &amp; Skill Courses</h2>
+      <p>कोर्स की image या <strong>View Syllabus</strong> पर क्लिक करें और पूरा सिलेबस देखें।</p>
+    </div>
+    <div class="container">
+      <div class="notice">यह सामान्य syllabus outline है। Official syllabus, eligibility, recognition और fees संबंधित University/authority से verify करें।</div>
+      
+      <div class="filter-bar" id="courseFilters">
+        <button class="filter-btn ac

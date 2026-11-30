@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deepak Institute | Super Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#172033;font:15px Arial,sans-serif}
+header{background:linear-gradient(110deg,#06163e,#075bc7);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header b{font-size:20px}button{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;background:#075bc7;color:white;font-weight:600}
+button.red{background:#b42318}button.green{background:#12804a}button.gray{background:#475569}
+.login{max-width:390px;margin:9vh auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 5px 25px #102b6120}
+input,select{width:100%;padding:11px;margin:6px 0 13px;border:1px solid #cbd5e1;border-radius:7px}
+label{font-weight:bold;font-size:13px}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+aside{background:#071a42;padding:18px 12px}aside button{display:block;width:100%;text-align:left;margin:5px 0;background:#17356e}
+main{padding:22px;max-width:1400px;width:100%;margin:auto}.view{display:none}.view.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
+.card,.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 14px #102b6110;margin-bottom:16px}
+.card small{color:#64748b}.card strong{display:block;font-size:25px;color:#075bc7;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#edf3fb}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#fff3cd;color:#815b00;font-size:12px}
+.tag.ok{background:#dcfce7;color:#166534}.tag.no{background:#fee2e2;color:#991b1b}
+.note{background:#fff7d6;padding:12px;border-left:4px solid #eab308;border-radius:7px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:6px}aside button{min-width:max-content;width:auto}main{padding:13px}}
+</style></head><body>
+<div id="loginScreen" class="login">
+<h2 style="color:#075bc7;text-align:center">Deepak Institute Admin</h2>
+<p style="text-align:center;color:#64748b">Super Admin Login</p>
+<label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter admin password">
+<button style="width:100%" onclick="login()">Login</button>
+<p id="loginError" style="color:#b42318"></p>
+<p class="note">Demo password: <b>DIadmin@2026</b>. इसे उपयोग से पहले कोड में बदलें। यह केवल browser demo lock है, सुरक्षित server login नहीं।</p>
+</div>
+<div id="app" style="display:none">
+<header><b>DEEPAK INSTITUTE — SUPER ADMIN</b><span>Franchise & Wallet Control <button class="gray" onclick="logout()">Logout</button></span></header>
+<div class="layout">
+<aside>
+<button onclick="show('dashboard')">📊 Dashboard</button>
+<button onclick="show('franchises')">🏢 Franchises</button>
+<button onclick="show('recharge')">💳 Wallet Recharge Requests</button>
+<button onclick="show('transactions')">🧾 Transactions</button>
+<button onclick="show('students')">🎓 Students</button>
+</aside>
+<main>
+<section id="dashboard" class="view active">
+<h2>Dashboard Overview</h2>
+<div class="cards">
+<div class="card"><small>Total Franchises</small><strong id="countFr">0</strong></div>
+<div class="card"><small>Active Franchises</small><strong id="activeFr">0</strong></div>
+<div class="card"><small>Total Students</small><strong id="countSt">0</strong></div>
+<div class="card"><small>Total Wallet Balance</small><strong id="sumWallet">₹0.00</strong></div>
+<div class="card"><small>Approved Recharge</small><strong id="sumCredit">₹0.00</strong></div>
+<div class="card"><small>Pending Requests</small><strong id="pendingReq">0</strong></div>
+</div>
+<div class="panel"><h3>Quick Guide</h3><p>नया Franchise बनाने के बाद उसे Franchise ID और password दें। Recharge request का UTR और भुगतान बैंक/UPI में verify करने के बाद ही Approve करें।</p></div>
+</section>
+
+<section id="franchises" class="view">
+<h2>Franchise Management</h2>
+<div class="panel"><h3>Add New Franchise</h3>
+<form id="frForm" class="grid">
+<div><label>Franchise ID</label><input id="frId" required placeholder="DI-FR-02"></div>
+<div><label>Franchise Name</label><input id="frName" required></div>
+<div><label>Mobile</label><input id="frMobile" maxlength="10"></div>
+<div><label>Initial Password</label><input id="frPassword" required minlength="6"></div>
+<div><label>Address</label><input id="frAddress"></div>
+<div style="align-self:end"><button>Create Franchise</button></div>
+</form></div>
+<div class="panel"><h3>All Franchise Accounts</h3><div class="tablewrap"><table>
+<thead><tr><th>Franchise ID</th><th>Name</th><th>Mobile</th><th>Wallet</th><th>Status</th><th>Password</th><th>Actions</th></tr></thead><tbody id="frRows"></tbody>
+</table></div>
+<p class="note">सुरक्षा के लिए existing password दिखाया नहीं जाता। Admin नया password reset कर सकता है। इस browser-only demo में credentials localStorage में हैं, इसलिए इसे public internet पर secure system न मानें।</p></div>
+</section>
+
+<section id="recharge" class="view">
+<h2>Wallet Recharge Requests</h2>
+<div class="panel"><div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Franchise</th><th>Amount</th><th>UTR</th><th>Status</th><th>Action</th></tr></thead><tbody id="reqRows"></tbody>
+</table></div></div>
+<div class="panel"><h3>Manual Wallet Credit / Debit</h3>
+<form id="manualForm" class="grid">
+<div><label>Franchise</label><select id="manualFranchise" required></select></div>
+<div><label>Type</label><select id="manualType"><option value="credit">Credit / Recharge</option><option value="debit">Debit / Deduct</option></select></div>
+<div><label>Amount ₹</label><input id="manualAmount" type="number" min=".01" step=".01" required></div>
+<div><label>Reason / Reference</label><input id="manualNote" required></div>
+<div style="align-self:end"><button>Post Transaction</button></div>
+</form></div>
+</section>
+
+<section id="transactions" class="view">
+<h2>All Wallet Transactions</h2>
+<div class="panel"><div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Franchise</th><th>Type</th><th>Amount</th><th>UTR / Note</th></tr></thead><tbody id="txRows"></tbody>
+</table></div></div>
+</section>
+
+<section id="students" class="view">
+<h2>Student Management</h2>
+<div class="panel"><div class="tablewrap"><table>
+<thead><tr><th>Registration ID</th><th>Name</th><th>Father</th><th>Course</th><th>Franchise</th><th>Status</th></tr></thead><tbody id="studentRows"></tbody>
+</table></div></div>
+</section>
+</main></div></div>
+<script>
+const KEYS={fr:"deepak_franchises_v1",tx:"deepak_wallet_transactions_v1",req:"deepak_recharge_requests_v1",st:"deepak_students_v1"};
+const ADMIN_PASSWORD="DIadmin@2026"; // Change before use; demo-only lock.
+function get(k,d=[]){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function login(){if(document.getElementById("adminPass").value===ADMIN_PASSWORD){sessionStorage.setItem("di_admin_demo","1");openApp()}else document.getElementById("loginError").textContent="गलत Admin Password"}
+function openApp(){document.getElementById("loginScreen").style.display="none";document.getElementById("app").style.display="block";render()}
+function logout(){sessionStorage.removeItem("di_admin_demo");location.reload()}
+if(sessionStorage.getItem("di_admin_demo")==="1")openApp();
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");render()}
+function seed(){let f=get(KEYS.fr,null);if(!f){f=[{id:"DI-FR-01",name:"Demo Franchise Centre",mobile:"8750092908",address:"",password:"admin123",balance:10000000,status:"active",createdAt:new Date().toISOString()}];put(KEYS.fr,f)}}
+function render(){
+ seed();const fr=get(KEYS.fr),tx=get(KEYS.tx),rq=get(KEYS.req),st=get(KEYS.st);
+ document.getElementById("countFr").textContent=fr.length;
+ document.getElementById("activeFr").textContent=fr.filter(x=>x.status!=="inactive").length;
+ document.getElementById("countSt").textContent=st.length;
+ document.getElementById("sumWallet").textContent=money(fr.reduce((a,x)=>a+Number(x.balance||0),0));
+ document.getElementById("sumCredit").textContent=money(tx.filter(x=>x.type==="credit").reduce((a,x)=>a+Number(x.amount||0),0));
+ document.getElementById("pendingReq").textContent=rq.filter(x=>x.status==="pending").length;
+ document.getElementById("frRows").innerHTML=fr.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.mobile)}</td><td>${money(x.balance)}</td><td><span class="tag ${x.status==="inactive"?"no":"ok"}">${esc(x.status||"active")}</span></td><td><button class="gray" onclick="resetPassword('${esc(x.id)}')">Reset</button></td><td><button onclick="toggleStatus('${esc(x.id)}')">${x.status==="inactive"?"Activate":"Deactivate"}</button> <button class="red" onclick="removeFranchise('${esc(x.id)}')">Delete</button></td></tr>`).join("");
+ document.getElementById("reqRows").innerHTML=rq.map(x=>{let f=fr.find(z=>z.id===x.franchiseId);return `<tr><td>${esc(new Date(x.createdAt).toLocaleString())}</td><td>${esc(f?.name||x.franchiseId)} (${esc(x.franchiseId)})</td><td>${money(x.amount)}</td><td>${esc(x.utr)}</td><td><span class="tag ${x.status==="approved"?"ok":x.status==="rejected"?"no":""}">${esc(x.status)}</span></td><td>${x.status==="pending"?`<button class="green" onclick="decideRequest('${esc(x.id)}','approved')">Approve</button> <button class="red" onclick="decideRequest('${esc(x.id)}','rejected')">Reject</button>`:"—"}</td></tr>`}).join("");
+ document.getElementById("txRows").innerHTML=tx.map(x=>`<tr><td>${esc(new Date(x.createdAt).toLocaleString())}</td><td>${esc(x.franchiseName)} (${esc(x.franchiseId)})</td><td>${esc(x.type)}</td><td>${money(x.amount)}</td><td>${esc(x.note||x.utr||"")}</td></tr>`).join("");
+ document.getElementById("studentRows").innerHTML=st.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.father)}</td><td>${esc(x.course)}</td><td>${esc(x.franchiseId)}</td><td>${esc(x.status)}</td></tr>`).join("");
+ document.getElementById("manualFranchise").innerHTML=fr.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} — ${esc(x.id)}</option>`).join("");
+}
+document.getElementById("frForm").addEventListener("submit",e=>{
+ e.preventDefault();let fr=get(KEYS.fr);let id=document.getElementById("frId").value.trim().toUpperCase();
+ if(fr.some(x=>x.id===id)){alert("Franchise ID already exists");return}
+ fr.push({id,name:document.getElementById("frName").value.trim(),mobile:document.getElementById("frMobile").value.trim(),address:document.getElementById("frAddress").value.trim(),password:document.getElementById("frPassword").value,balance:0,status:"active",createdAt:new Date().toISOString()});
+ put(KEYS.fr,fr);e.target.reset();render();alert("Franchise created. ID/password securely note karke franchise ko dein.");
+});
+function resetPassword(id){let p=prompt("नया password डालें (कम से कम 6 अक्षर):");if(!p)return;if(p.length<6){alert("Password कम से कम 6 अक्षर का होना चाहिए");return}let fr=get(KEYS.fr);let f=fr.find(x=>x.id===id);if(f){f.password=p;put(KEYS.fr,fr);alert("Password reset हो गया। इसे सुरक्षित तरीके से franchise को दें।");}}
+function toggleStatus(id){let fr=get(KEYS.fr),f=fr.find(x=>x.id===id);if(f){f.status=f.status==="inactive"?"active":"inactive";put(KEYS.fr,fr);render()}}
+function removeFranchise(id){if(!confirm("Franchise delete करें? Transactions audit के लिए वैसे ही रहेंगे।"))return;put(KEYS.fr,get(KEYS.fr).filter(x=>x.id!==id));render()}
+function decideRequest(id,status){
+ let rq=get(KEYS.req),r=rq.find(x=>x.id===id);if(!r||r.status!=="pending")return;
+ if(status==="approved"){
+  let fr=get(KEYS.fr),f=fr.find(x=>x.id===r.franchiseId);if(!f){alert("Franchise record नहीं मिला");return}
+  f.balance=Number(f.balance||0)+Number(r.amount);put(KEYS.fr,fr);
+  let tx=get(KEYS.tx);tx.unshift({id:"TX-"+Date.now(),franchiseId:f.id,franchiseName:f.name,type:"credit",amount:Number(r.amount),utr:r.utr,note:"Approved UPI recharge",createdAt:new Date().toISOString()});put(KEYS.tx,tx);
+ }
+ r.status=status;r.reviewedAt=new Date().toISOString();put(KEYS.req,rq);render();
+}
+document.getElementById("manualForm").addEventListener("submit",e=>{
+ e.preventDefault();let id=document.getElementById("manualFranchise").value,type=document.getElementById("manualType").value,amt=Number(document.getElementById("manualAmount").value),note=document.getElementById("manualNote").value.trim();
+ let fr=get(KEYS.fr),f=fr.find(x=>x.id===id);if(!f||amt<=0)return;if(type==="debit"&&Number(f.balance)<amt){alert("Wallet balance कम है");return}
+ f.balance=Number(f.balance||0)+(type==="credit"?amt:-amt);put(KEYS.fr,fr);
+ let tx=get(KEYS.tx);tx.unshift({id:"TX-"+Date.now(),franchiseId:f.id,franchiseName:f.name,type,amount:amt,note,createdAt:new Date().toISOString()});put(KEYS.tx,tx);e.target.reset();render();alert("Wallet transaction saved");
+});
+window.addEventListener("storage",render);
+</script></body></html>

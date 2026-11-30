@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEPAK INSTITUTE OF IT & MANAGEMENT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef5ff;color:#17243b}
+.top{background:#071b38;color:white;text-align:center;padding:9px;font-size:13px}
+header{background:linear-gradient(120deg,#0879d9,#05c5d5);color:white;padding:22px;text-align:center}
+.logo{width:65px;height:65px;border-radius:50%;background:#ffcf38;color:#10294c;display:inline-grid;place-items:center;font-size:28px;font-weight:bold;margin:auto}
+header h1{color:#ffdc52;margin:10px 0 5px;font-size:25px}
+nav{background:#092344;display:flex;flex-wrap:wrap;justify-content:center}
+nav button{background:none;border:0;color:white;padding:13px;cursor:pointer;font-weight:bold}
+nav button:hover{background:#0879d9}
+.hero{padding:45px 15px;text-align:center;background:linear-gradient(120deg,#0879d9,#08baca);color:white}
+.hero h2{color:#ffdf57;font-size:28px}
+.container{max-width:1100px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+h2,h3{color:#0757a0}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccd7e5;border-radius:7px}
+button,.btn{background:#0879d9;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer;margin:3px}
+button:hover{background:#0757a0}
+.gold{color:#e4a900}
+.page{display:none}.page.active{display:block}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:10px;border:1px solid #dce4ed;text-align:left}
+th{background:#0879d9;color:white}
+.tablewrap{overflow-x:auto}
+footer{background:#071b38;color:white;text-align:center;padding:22px;margin-top:30px}
+.small{font-size:13px;color:#667}
+</style>
+</head>
+<body>
+
+<div class="top">
+📞 8750092908 | 7982716233 |
+✉ dg.globalinstitute@gmail.com
+</div>
+
+<header>
+<div class="logo">D</div>
+<h1>DEEPAK INSTITUTE OF IT & MANAGEMENT</h1>
+<p>Computer Education | IT Skills | Management Courses</p>
+<b class="gold">Learning Centre: Jharsaintly, Sector 58, Nearby Government School</b>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('courses')">Computer Courses</button>
+<button onclick="show('ugpg')">UG / PG Courses</button>
+<button onclick="show('admission')">Admission</button>
+<button onclick="show('franchise')">Franchise</button>
+<button onclick="show('payment')">Fee Payment</button>
+<button onclick="show('contact')">Contact</button>
+<button onclick="show('admin')">Admin Login</button>
+</nav>
+
+<main class="container">
+
+<section id="home" class="page active">
+<div class="hero">
+<h2>WELCOME TO DEEPAK INSTITUTE</h2>
+<h3 style="color:white">आपके उज्ज्वल भविष्य की शुरुआत</h3>
+<p>Learn Computer Skills and Build Your Career</p>
+<button onclick="show('admission')">Apply for Admission</button>
+</div>
+<div class="grid">
+<div class="card"><h3>Computer Courses</h3><p>Basic, DCA, ADCA, Tally, Web Designing और अन्य कोर्स।</p></div>
+<div class="card"><h3>Online Admission</h3><p>घर बैठे एडमिशन के लिए आवेदन करें।</p></div>
+<div class="card"><h3>Study Material</h3><p>Notes, Books, PDF और Video Learning।</p></div>
+<div class="card"><h3>Student Support</h3><p>फीस, परीक्षा और कोर्स से जुड़ी जानकारी।</p></div>
+</div>
+<div class="card">
+<h2>About Our Institute</h2>
+<p>DEEPAK INSTITUTE OF IT & MANAGEMENT में विद्यार्थियों को कंप्यूटर एवं IT शिक्षा प्रदान करने का उद्देश्य है।</p>
+</div>
+<div class="card">
+<h2>Recent Joined Students</h2>
+<p>नए विद्यार्थियों की जानकारी एडमिन पैनल में उपलब्ध होगी।</p>
+</div>
+</section>
+
+<section id="courses" class="page">
+<h2>Our Computer Courses</h2>
+<div class="grid" id="courseCards"></div>
+</section>
+
+<section id="ugpg" class="page">
+<h2>UG / PG Courses</h2>
+<div class="grid">
+<div class="card"><h3>UG Courses</h3><p>BA, B.Com, B.Sc, BCA, BBA आदि।</p></div>
+<div class="card"><h3>PG Courses</h3><p>MA, M.Com, M.Sc, MCA, MBA आदि।</p></div>
+</div>
+<p class="small">इन कोर्सों की उपलब्धता और मान्यता संबंधित विश्वविद्यालय/संस्था से सत्यापित करें।</p>
+</section>
+
+<section id="admission" class="page">
+<div class="card">
+<h2>Online Admission Enquiry</h2>
+<form onsubmit="admission(event)">
+<input id="aname" placeholder="Student Name" required>
+<input id="afather" placeholder="Father's Name" required>
+<input id="adob" type="date" required>
+<select id="agender"><option>Male</option><option>Female</option><option>Other</option></select>
+<input id="amobile" placeholder="Mobile Number" required>
+<input id="awhatsapp" placeholder="WhatsApp Number">
+<input id="aemail" type="email" placeholder="Email">
+<input id="ahouse" placeholder="House No / Street">
+<input id="avillage" placeholder="Village">
+<input id="acity" placeholder="City">
+<input id="adistrict" placeholder="District">
+<input id="astate" placeholder="State">
+<input id="apin" placeholder="PIN Code">
+<select id="acourse"></select>
+<button type="submit">Submit Admission Enquiry</button>
+</form>
+</div>
+</section>
+
+<section id="franchise" class="page">
+<div class="card">
+<h2>Franchise Enquiry</h2>
+<form onsubmit="franchiseEnquiry(event)">
+<input id="fname" placeholder="Your Name" required>
+<input id="fmobile" placeholder="Mobile Number" required>
+<input id="fcity" placeholder="City / District" required>
+<textarea id="faddress" placeholder="Full Address"></textarea>
+<button>Submit Enquiry</button>
+</form>
+</div>
+</section>
+
+<section id="payment" class="page">
+<div class="card">
+<h2>Online Fee Payment</h2>
+<p>Institute से UPI ID या QR Code प्राप्त करके भुगतान करें।</p>
+<p><b>Phone:</b> 8750092908 / 7982716233</p>
+<p class="small">यहाँ अपना सत्यापित UPI QR Code या Payment Gateway लिंक जोड़ें।</p>
+</div>
+</section>
+
+<section id="contact" class="page">
+<div class="card">
+<h2>Contact Us</h2>
+<p><b>Institute:</b> DEEPAK INSTITUTE OF IT & MANAGEMENT</p>
+<p><b>Learning Centre:</b> Jharsaintly, Sector 58, Nearby Government School</p>
+<p><b>Head Office:</b> Ballabhgarh, Bhagat Singh Colony</p>
+<p><b>Phone:</b> 8750092908, 7982716233</p>
+<p><b>Email:</b> dg.globalinstitute@gmail.com</p>
+<a href="https://whatsapp.com/channel/0029Va9NLIeFsn0Y9KIpVa3c" target="_blank">WhatsApp Channel</a>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="small">Demo Login: admin / admin123</p>
+</div>
+
+<div id="dashboard" style="display:none">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<button onclick="logout()">Logout</button>
+<div class="grid">
+<div class="card"><h3>Total Students</h3><h2 id="totalStudents">0</h2></div>
+<div class="card"><h3>Total Fee Entries</h3><h2 id="totalFees">0</h2></div>
+<div class="card"><h3>Income</h3><h2 id="totalIncome">₹0</h2></div>
+<div class="card"><h3>Expenses</h3><h2 id="totalExpense">₹0</h2></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Student Management</h2>
+<form onsubmit="addStudent(event)">
+<input id="sname" placeholder="Student Name" required>
+<input id="sfather" placeholder="Father's Name">
+<input id="smobile" placeholder="Mobile Number" required>
+<select id="scourse"></select>
+<input id="sbranch" placeholder="Branch">
+<input id="sdate" type="date">
+<input id="sfee" type="number" placeholder="Total Course Fee">
+<select id="sstatus"><option>Active</option><option>Inactive</option></select>
+<button>Add Student</button>
+</form>
+<input id="searchStudent" placeholder="Search Student..." oninput="renderStudents()">
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th>Name</th><th>Father</th><th>Mobile</th><th>Course</th><th>Branch</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="studentRows"></tbody>
+</table></div>
+</div>
+
+<div class="card">
+<h2>Fee Collection</h2>
+<form onsubmit="addFee(event)">
+<select id="feeStudent"></select>
+<input id="feeAmount" type="number" placeholder="Amount Received" required>
+<select id="feeMode"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select>
+<input id="feeDate" type="date">
+<button>Save Fee</button>
+</form>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Student</th><th>Amount</th><th>Mode</th></tr></thead><tbody id="feeRows"></tbody></table></div>
+</div>
+
+<div class="card">
+<h2>Monthly Student Reward</h2>
+<input id="rewardDue" type="date">
+<input id="rewardDate" type="date">
+<select id="rewardType"><option>Certificate</option><option>Discount Coupon</option><option>Gift</option><option>Special Reward</option></select>
+<button onclick="declareReward()">Declare Reward</button>
+<div id="rewardList"></div>
+</div>
+
+<div class="card">
+<h2>Attendance Demo</h2>
+<p>Student attendance रिकॉर्ड करें। असली QR + GPS सत्यापन के लिए सुरक्षित सर्वर जरूरी है।</p>
+<select id="attendanceStudent"></select>
+<input id="attendanceDate" type="date">
+<select id="attendanceStatus"><option>Present</option><option>Absent</option></select>
+<button onclick="markAttendance()">Save Attendance</button>
+<div id="attendanceList"></div>
+</div>
+
+<div class="card">
+<h2>Income / Expense Management</h2>
+<select id="entryType"><option>Income</option><option>Expense</option></select>
+<input id="entryHead" placeholder="Head / Description">
+<input id="entryAmount" type="number" placeholder="Amount">
+<input id="entryDate" type="date">
+<button onclick="addEntry()">Save Entry</button>
+<div id="entryList"></div>
+</div>
+
+<div class="card">
+<h2>Batch Management</h2>
+<input id="batchName" placeholder="Batch Name">
+<input id="batchTime" placeholder="Batch Timing">
+<input id="batchTeacher" placeholder="Teacher Name">
+<button onclick="addBatch()">Add Batch</button>
+<div id="batchList"></div>
+</div>
+
+<div class="card">
+<h2>Study Material</h2>
+<input id="materialName" placeholder="Material Name">
+<input id="materialLink" placeholder="PDF / Video Link">
+<button onclick="addMaterial()">Add Material</button>
+<div id="materialList"></div>
+</div>
+
+<div class="card">
+<h2>Fee Reminder Settings</h2>
+<p>Reminder schedule: Due date से 3 दिन पहले, due date पर और उसके बाद हर 7 दिन में।</p>
+<p>WhatsApp/SMS भेजने के लिए WhatsApp Business API या SMS Provider जोड़ना होगा।</p>
+<input type="date" id="reminderDue">
+<button onclick="alert('Reminder date saved in this demo only.')">Save Reminder Date</button>
+</div>
+
+<div class="card">
+<h2>Exam Management</h2>
+<p>यहाँ भविष्य में MCQ question bank, timer, auto-submit और result module जोड़ा जा सकता है।</p>
+<input id="examName" placeholder="Exam Name">
+<input id="examCourse" placeholder="Course Name">
+<button onclick="alert('Exam setup demo: Backend required for online exams.')">Create Exam</button>
+</div>
+
+<div class="card">
+<h2>Franchise Management</h2>
+<input id="branchName" placeholder="Franchise / Branch Name">
+<input id="branchMobile" placeholder="Branch Mobile">
+<button onclick="addBranch()">Add Franchise</button>
+<div id="branchList"></div>
+</div>
+
+<div class="card">
+<h2>Print Reports</h2>
+<button onclick="window.print()">Print Current Dashboard</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>DEEPAK INSTITUTE OF IT & MANAGEMENT</h3>
+<p>Learn Today | Lead Tomorrow</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+const courses=[
+"Computer Basic","Windows & Operating System Basics",
+"Internet & Email","Computer Hardware","MS Word","MS Excel",
+"MS PowerPoint","DCA","ADCA","MDCA","Adobe Photoshop",
+"DTP","Tally ERP 9","Web Designing (HTML/CSS/JS)",
+"AutoCAD","Programming"
+];
+
+const get=(id)=>document.getElementById(id);
+const read=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const save=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+get(id).classList.add("active");
+}
+
+function fillCourses(){
+get("courseCards").innerHTML=courses.map(c=>`<div class="card"><h3>${c}</h3><p>Course Enquiry Available</p><button onclick="show('admission')">Apply Now</button></div>`).join("");
+["acourse","scourse"].forEach(id=>{
+get(id).innerHTML=courses.map(c=>`<option>${c}</option>`).join("");
+});
+}
+
+function admission(e){
+e.preventDefault();
+let msg="New Admission Enquiry%0A"+
+"Name: "+get("aname").value+"%0A"+
+"Father: "+get("afather").value+"%0A"+
+"Mobile: "+get("amobile").value+"%0A"+
+"Course: "+get("acourse").value+"%0A"+
+"City: "+get("acity").value;
+window.open("https://wa.me/918750092908?text="+msg,"_blank");
+alert("WhatsApp पर enquiry भेजने के लिए संदेश तैयार है।");
+e.target.reset();
+}
+
+function franchiseEnquiry(e){
+e.preventDefault();
+let msg="Franchise Enquiry%0AName: "+get("fname").value+
+"%0AMobile: "+get("fmobile").value+
+"%0ACity: "+get("fcity").value;
+window.open("https://wa.me/918750092908?text="+msg,"_blank");
+e.target.reset();
+}
+
+function login(){
+if(get("username").value==="admin"&&get("password").value==="admin123"){
+get("loginBox").style.display="none";
+get("dashboard").style.display="block";
+sessionStorage.setItem("adminLogin","yes");
+refresh();
+}else alert("Wrong Username or Password");
+}
+
+function logout(){
+sessionStorage.removeItem("adminLogin");
+get("dashboard").style.display="none";
+get("loginBox").style.display="block";
+}
+
+function addStudent(e){
+e.preventDefault();
+let a=read("students");
+a.push({
+id:"DII"+Date.now(),
+name:get("sname").value,
+father:get("sfather").value,
+mobile:get("smobile").value,
+course:get("scourse").value,
+branch:get("sbranch").value,
+date:get("sdate").value,
+fee:Number(get("sfee").value||0),
+status:get("sstatus").value
+});
+save("students",a);
+e.target.reset();
+refresh();
+}
+
+function renderStudents(){
+let q=get("searchStudent").value.toLowerCase();
+let a=read("students").filter(s=>(s.name+s.mobile+s.id).toLowerCase().includes(q));
+get("studentRows").innerHTML=a.map(s=>`<tr>
+<td>${s.id}</td><td>${s.name}</td><td>${s.father}</td>
+<td>${s.mobile}</td><td>${s.course}</td><td>${s.branch}</td>
+<td>₹${s.fee}</td><td>${s.status}</td>
+<td><button onclick="deleteStudent('${s.id}')">Delete</button>
+<button onclick="printStudent('${s.id}')">Print</button></td></tr>`).join("");
+}
+
+function deleteStudent(id){
+if(confirm("Delete this student?")){
+save("students",read("students").filter(s=>s.id!==id));
+refresh();
+}
+}
+
+function printStudent(id){
+let s=read("students").find(x=>x.id===id);
+let w=window.open("","_blank");
+w.document.write(`<h1>DEEPAK INSTITUTE</h1><h2>Student Details</h2>
+<p>Registration: ${s.id}</p><p>Name: ${s.name}</p>
+<p>Father: ${s.father}</p><p>Mobile: ${s.mobile}</p>
+<p>Course: ${s.course}</p><p>Branch: ${s.branch}</p>`);
+w.document.close();w.print();
+}
+
+function addFee(e){
+e.preventDefault();
+let student=read("students").find(s=>s.id===get("feeStudent").value);
+if(!student)return alert("Please add a student first");
+let a=read("fees");
+a.push({name:student.name,amount:Number(get("feeAmount").value),
+mode:get("feeMode").value,date:get("feeDate").value});
+save("fees",a);e.target.reset();refresh();
+}
+
+function declareReward(){
+let due=get("rewardDue").value;
+let date=get("rewardDate").value;
+if(!due||!date)return alert("Due date और reward date भरें");
+let eligible=read("students").filter(s=>
+read("fees").some(f=>f.name===s.name&&f.date&&f.date<=due));
+let type=get("rewardType").value;
+get("rewardList").innerHTML="<h3>Eligible Students - "+type+"</h3>"+
+(eligible.length?eligible.map(s=>`<p>${s.name} - ${s.id}</p>`).join(""):"<p>कोई eligible student नहीं मिला।");
+let history=read("rewards");
+history.push({due,date,type,students:eligible.map(s=>s.name)});
+save("rewards",history);
+}
+
+function markAttendance(){
+let s=read("students").find(x=>x.id===get("attendanceStudent").value);
+if(!s)return alert("पहले student add करें");
+let a=read("attendance");
+a.push({name:s.name,date:get("attendanceDate").value,status:get("attendanceStatus").value});
+save("attendance",a);refresh();
+}
+
+function addEntry(){
+let a=read("entries");
+a.push({type:get("entryType").value,head:get("entryHead").value,
+amount:Number(get("entryAmount").value),date:get("entryDate").value});
+save("entries",a);refresh();
+}
+
+function addBatch(){
+let a=read("batches");
+a.push({name:get("batchName").value,time:get("batchTime").value,
+teacher:get("batchTeacher").value});
+save("batches",a);refresh();
+}
+
+function addMaterial(){
+let a=read("materials");
+a.push({name:get("materialName").value,link:get("materialLink").value});
+save("materials",a);refresh();
+}
+
+function addBranch(){
+let a=read("branches");
+a.push({name:get("branchName").value,mobile:get("branchMobile").value});
+save("branches",a);refresh();
+}
+
+function refresh(){
+let students=read("students"),fees=read("fees"),entries=read("entries");
+get("totalStudents").textContent=students.length;
+get("totalFees").textContent=fees.length;
+get("totalIncome").textContent="₹"+entries.filter(x=>x.type==="Income").reduce((a,b)=>a+b.amount,0);
+get("totalExpense").textContent="₹"+entries.filter(x=>x.type==="Expense").reduce((a,b)=>a+b.amount,0);
+
+renderStudents();
+
+get("feeStudent").innerHTML=students.map(s=>`<option value="${s.id}">${s.name} (${s.id})</option>`).join("");
+get("attendanceStudent").innerHTML=get("feeStudent").innerHTML;
+
+get("feeRows").innerHTML=fees.map(f=>`<tr><td>${f.date||""}</td><td>${f.name}</td><td>₹${f.amount}</td><td>${f.mode}</td></tr>`).join("");
+
+get("attendanceList").innerHTML=read("attendance").map(a=>`<p>${a.date} - ${a.name} - ${a.status}</p>`).join("");
+get("entryList").innerHTML=entries.map(a=>`<p>${a.date} - ${a.type} - ${a.head} - ₹${a.amount}</p>`).join("");
+get("batchList").innerHTML=read("batches").map(a=>`<p>${a.name} | ${a.time} | ${a.teacher}</p>`).join("");
+get("materialList").innerHTML=read("materials").map(a=>`<p>${a.name} - <a href="${a.link}" target="_blank">Open Material</a></p>`).join("");
+get("branchList").innerHTML=read("branches").map(a=>`<p>${a.name} - ${a.mobile}</p>`).join("");
+}
+
+fillCourses();
+if(sessionStorage.getItem("adminLogin")==="yes"){
+get("loginBox").style.display="none";
+get("dashboard").style.display="block";
+refresh();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Institute | Education & Computer Courses</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7ff;
+    color: #172554;
+}
+
+header {
+    background: linear-gradient(120deg,#061b55,#0756c9);
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    border: 3px solid gold;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: gold;
+    font-weight: bold;
+    background: #102e70;
+}
+
+/* बाद में अपने लोगो की फोटो यहाँ लगाएँ */
+
+header h1 {
+    color: #ffd700;
+    margin-top: 10px;
+    font-size: 30px;
+}
+
+nav {
+    background: #09265e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.hero {
+    background: linear-gradient(120deg,#061b55,#0878df);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #ffd700;
+}
+
+.hero p {
+    margin: 15px;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffb900;
+    color: #071b50;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+section {
+    padding: 40px 18px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    color: #0756c9;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000015;
+    border-bottom: 4px solid #ffb900;
+    text-align: center;
+}
+
+.card h3 {
+    color: #0756c9;
+    margin-bottom: 10px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    transition: .3s;
+}
+
+.about {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    line-height: 1.9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+th,td {
+    border: 1px solid #cbd5e1;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #0756c9;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #eaf1ff;
+}
+
+.note {
+    background: #fff5d6;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.contact {
+    background: linear-gradient(120deg,#061b55,#0878df);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 15px;
+}
+
+.contact h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+footer {
+    background: #061b55;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #16a34a;
+    color: white;
+    padding: 14px 19px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 3px 12px #0005;
+}
+
+@media(max-width:600px) {
+    header h1 { font-size: 23px; }
+    .hero h2 { font-size: 29px; }
+    nav a { margin: 5px; }
+    table { font-size: 12px; }
+    th,td { padding: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="C:\Users\Aniket\Downloads\WhatsApp Image 2026-11-20 at 9.39.16 AM.jpeg"class="logo">
+    <h1>DEEPAK INSTITUTE</h1>
+    <p>Learn • Grow • Succeed</p>
+    <p>Education & Computer Training Institute</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#computer">Computer Courses</a>
+    <a href="#ug">UG Courses</a>
+    <a href="#pg">PG Courses</a>
+    <a href="#odl">ODL Courses</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>ADMISSION OPEN</h2>
+    <p>अपने भविष्य को नई दिशा दें!</p>
+    <p>Computer Education | Graduation | Post Graduation</p>
+    <a href="#computer" class="btn">Explore Courses</a>
+    <br>
+    <a href="#contact" class="btn">Admission Enquiry</a>
+</div>
+
+<section>
+    <h2 class="section-title">About Our Institute</h2>
+    <div class="about">
+        <h3>Welcome to Deepak Institute</h3>
+        <p>
+        Deepak Institute में आपका स्वागत है।
+        हमारा उद्देश्य विद्यार्थियों को कंप्यूटर शिक्षा,
+        उच्च शिक्षा और व्यावहारिक ज्ञान के अवसरों
+        की जानकारी उपलब्ध कराना है।
+        </p>
+        <p>
+        यहाँ Computer Training, Graduation,
+        Post Graduation और अन्य Professional
+        Courses की जानकारी प्राप्त कर सकते हैं।
+        </p>
+    </div>
+</section>
+
+<section id="computer">
+    <h2 class="section-title">Computer Courses</h2>
+    <div class="cards">
+
+        <div class="card"><h3>1. Office Automation</h3>
+        <p>MS Word, Excel, PowerPoint और Office Skills</p></div>
+
+        <div class="card"><h3>2. Programming</h3>
+        <p>Programming Fundamentals और Coding</p></div>
+
+        <div class="card"><h3>3. Web Designing</h3>
+        <p>HTML, CSS और Website Development</p></div>
+
+        <div class="card"><h3>4. Personality Development</h3>
+        <p>Communication और Personality Skills</p></div>
+
+        <div class="card"><h3>5. Tally with GST</h3>
+        <p>Accounting, Tally और GST</p></div>
+
+        <div class="card"><h3>6. Desktop Publishing</h3>
+        <p>DTP और Graphic Designing</p></div>
+
+        <div class="card"><h3>7. Hardware & Networking</h3>
+        <p>Computer Hardware और Networking</p></div>
+
+        <div class="card"><h3>8. Hindi & English Typing</h3>
+        <p>Typing Practice और Speed Development</p></div>
+
+        <div class="card"><h3>9. YouTube Master Course</h3>
+        <p>YouTube Channel, Video Creation और Content Skills</p></div>
+
+    </div>
+</section>
+
+<section id="ug">
+    <h2 class="section-title">Undergraduate Courses (UG)</h2>
+    <div class="cards">
+        <div class="card"><h3>BA</h3><p>Bachelor of Arts</p></div>
+        <div class="card"><h3>B.Com</h3><p>Bachelor of Commerce</p></div>
+        <div class="card"><h3>B.Sc</h3><p>Bachelor of Science</p></div>
+        <div class="card"><h3>BCA</h3><p>Bachelor of Computer Applications</p></div>
+        <div class="card"><h3>BBA</h3><p>Bachelor of Business Administration</p></div>
+        <div class="card"><h3>B.Lib</h3><p>Bachelor of Library Science</p></div>
+        <div class="card"><h3>BA Journalism</h3><p>Journalism and Mass Communication</p></div>
+    </div>
+</section>
+
+<section id="pg">
+    <h2 class="section-title">Postgraduate Courses (PG)</h2>
+    <div class="cards">
+        <div class="card"><h3>MA</h3><p>Master of Arts</p></div>
+        <div class="card"><h3>M.Com</h3><p>Master of Commerce</p></div>
+        <div class="card"><h3>M.Sc</h3><p>Master of Science</p></div>
+        <div class="card"><h3>MBA</h3><p>Master of Business Administration</p></div>
+        <div class="card"><h3>MCA</h3><p>Master of Computer Applications</p></div>
+        <div class="card"><h3>M.Lib</h3><p>Master of Library Science</p></div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Professional Courses</h2>
+    <div class="cards">
+        <div class="card"><h3>B.Ed</h3><p>Bachelor of Education</p></div>
+        <div class="card"><h3>NTT</h3><p>Nursery Teacher Training</p></div>
+        <div class="card"><h3>Pharmacy</h3><p>Pharmacy Programmes</p></div>
+        <div class="card"><h3>Para Pharmacy</h3><p>Para Pharmacy Programmes</p></div>
+    </div>
+</section>
+
+<section id="odl">
+    <h2 class="section-title">Mangalayatan University – ODL Courses</h2>
+    <p style="text-align:center;margin-bottom:20px;">
+        Open and Distance Learning Programmes
+    </p>
+
+    <h3>Undergraduate Level</h3>
+    <br>
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Eligibility</th>
+            <th>Duration</th>
+            <th>Yearly Fee</th>
+        </tr>
+        <tr><td>Bachelor of Arts</td><td>12th</td><td>6 Semesters</td><td>₹8,000</td></tr>
+        <tr><td>Bachelor of Commerce</td><td>12th</td><td>6 Semesters</td><td>₹8,000</td></tr>
+        <tr><td>Bachelor of Science (PCB, PCM, ZBC)</td><td>12th</td><td>6 Semesters</td><td>₹20,000</td></tr>
+        <tr><td>Bachelor of Library and Information Sciences (B.Lib.)</td><td>Graduation</td><td>2 Semesters</td><td>₹18,000</td></tr>
+        <tr><td>BA Journalism and Mass Communication</td><td>12th</td><td>6 Semesters</td><td>₹14,000</td></tr>
+    </table>
+
+    <br>
+    <h3>Postgraduate Level</h3>
+    <br>
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Eligibility</th>
+            <th>Duration</th>
+            <th>Yearly Fee</th>
+        </tr>
+        <tr><td>MA Sociology</td><td>Graduation</td><td>4 Semesters</td><td>₹14,000</td></tr>
+        <tr><td>MA History</td><td>Graduation</td><td>4 Semesters</td><td>₹14,000</td></tr>
+        <tr><td>MA Economics</td><td>Graduation</td><td>4 Semesters</td><td>₹14,000</td></tr>
+        <tr><td>M.Sc Physics</td><td>Relevant Graduation</td><td>4 Semesters</td><td>₹24,000</td></tr>
+        <tr><td>M.Sc Chemistry</td><td>Relevant Graduation</td><td>4 Semesters</td><td>₹24,000</td></tr>
+        <tr><td>MBA HR, Marketing, Finance</td><td>Graduation</td><td>4 Semesters</td><td>₹28,000</td></tr>
+        <tr><td>Master of Library Science (M.Lib.)</td><td>B.Lib.</td><td>2 Semesters</td><td>₹20,000</td></tr>
+        <tr><td>MBA Tourism & Hospitality Management</td><td>Graduation</td><td>4 Semesters</td><td>₹36,000</td></tr>
+    </table>
+
+    <div class="note">
+        <b>Additional Fees (Brochure में दी गई जानकारी):</b>
+        <p>Registration Fee: ₹1,000 (One Time)</p>
+        <p>Examination Fee: ₹1,500 (Per Semester)</p>
+        <p>नोट: एडमिशन से पहले विश्वविद्यालय से वर्तमान फीस,
+        कोर्स उपलब्धता और पात्रता की पुष्टि अवश्य करें।</p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Our Facilities</h2>
+    <div class="cards">
+        <div class="card"><h3>Computer Lab</h3><p>Practical Learning</p></div>
+        <div class="card"><h3>Smart Classes</h3><p>Digital Learning</p></div>
+        <div class="card"><h3>Expert Guidance</h3><p>Student Support</p></div>
+        <div class="card"><h3>Flexible Learning</h3><p>Learning Support</p></div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact">
+        <h2>Contact Deepak Institute</h2>
+
+        <p>📞 <a style="color:white"
+        href="tel:7982716233">7982716233</a></p>
+
+        <p>📞 <a style="color:white"
+        href="tel:8750092908">8750092908</a></p>
+
+        <p>📧 dg.globalinstitute@gmail.com</p>
+
+        <p>📍 Jharsaintly, Mathura Road,
+        Near Government School, Sector 58</p>
+
+        <a class="btn"
+        href="https://wa.me/917982716233?text=Hello%20Deepak%20Institute%2C%20I%20want%20course%20details">
+        WhatsApp Enquiry
+        </a>
+    </div>
+</section>
+
+<footer>
+    <h3>DEEPAK INSTITUTE</h3>
+    <p>Learn • Grow • Succeed</p>
+    <p>Education | Computer Training | Career Guidance</p>
+    <p>© 2026 Deepak Institute. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/918750092908">
+WhatsApp
+</a>
+
+</body>
+</html>
